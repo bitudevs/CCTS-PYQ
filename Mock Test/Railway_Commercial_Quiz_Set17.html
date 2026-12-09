@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Railway Commercial Quiz – Set 17 (25 Qs | 10 Mins)</title>
+<style>
+  :root { --primary: #1a5276; --accent: #e74c3c; --bg: #f8f9fa; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: #222; line-height: 1.5; padding: 16px; }
+  .container { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.08); overflow: hidden; }
+  header { background: var(--primary); color: #fff; padding: 22px 20px; text-align: center; }
+  header h1 { font-size: 1.45rem; margin-bottom: 6px; }
+  header p { opacity: 0.9; font-size: 0.95rem; }
+  .timer-box { background: #fff; color: var(--primary); display: inline-block; padding: 7px 18px; border-radius: 20px; font-weight: 700; font-size: 1.15rem; margin-top: 10px; letter-spacing: 1px; }
+  .timer-box.warning { background: #f39c12; color: #fff; }
+  .timer-box.danger { background: var(--accent); color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+  .quiz-body { padding: 22px 20px; }
+  .question { margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid #eee; }
+  .question:last-child { border-bottom: none; }
+  .q-num { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 1.05rem; }
+  .options label { display: block; padding: 11px 14px; margin: 7px 0; background: #f1f5f9; border-radius: 8px; cursor: pointer; transition: 0.15s; border: 2px solid transparent; }
+  .options label:hover { background: #e2e8f0; }
+  .options input { margin-right: 10px; transform: scale(1.1); }
+  .options input:checked + span { font-weight: 600; }
+  .btn-row { text-align: center; padding: 20px; background: #f8fafc; }
+  button { background: var(--primary); color: #fff; border: none; padding: 13px 36px; font-size: 1.05rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+  button:hover { background: #154360; }
+  button:disabled { background: #94a3b8; cursor: not-allowed; }
+  #result { display: none; padding: 30px 20px; text-align: center; }
+  #result h2 { color: var(--primary); margin-bottom: 12px; }
+  .score { font-size: 2.6rem; font-weight: 800; color: var(--accent); margin: 10px 0; }
+  .review { text-align: left; margin-top: 24px; max-height: 420px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+  .review p { margin: 8px 0; padding: 10px 12px; border-radius: 6px; font-size: 0.95rem; }
+  .correct { background: #dcfce7; }
+  .wrong { background: #fee2e2; }
+  footer { text-align: center; padding: 14px; font-size: 0.85rem; color: #64748b; background: #f1f5f9; }
+  .progress { height: 6px; background: #e2e8f0; margin-top: 12px; border-radius: 3px; overflow: hidden; }
+  .progress-bar { height: 100%; background: #27ae60; width: 0%; transition: width 0.3s; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Commercial Question Bank – Indian Railways</h1>
+    <p>MDZRTI-UDZ NWR Style | Set 17</p>
+    <div class="timer-box" id="timer">10:00</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </header>
+  <div class="quiz-body" id="quiz"></div>
+  <div class="btn-row" id="submitRow">
+    <button id="submitBtn" onclick="submitQuiz()">Submit Answers</button>
+  </div>
+  <div id="result">
+    <h2>Quiz Completed!</h2>
+    <div class="score" id="scoreDisplay">0 / 25</div>
+    <p id="timeTaken"></p>
+    <div class="review" id="review"></div>
+    <div class="btn-row" style="background:transparent;padding-top:20px;">
+      <button onclick="location.reload()">Try Again</button>
+    </div>
+  </div>
+  <footer>
+    25 Questions • 10 Minutes • Auto-submit enabled • English only<br>
+    For educational / practice purposes. Always verify with latest Railway commercial circulars.
+  </footer>
+</div>
+<script>
+const questions = [
+  {q: "CRIS stand for -", options: ["Central Railway Information system", "Centre for Railway Information system", "Centre for Railway Information system", "None of these"], answer: 1},
+  {q: "For commencement of journey what is required in unreserved class?", options: ["Journey ticket", "Identity card", "Both A+B", "None of these"], answer: 0},
+  {q: "What weight of a package is treated as bulky in parcel booking?", options: ["50 kg", "100 kg", "Above 100 kg", "None of these"], answer: 2},
+  {q: "What is the minimum fare of third air condition economy class?", options: ["Rs. 428", "Rs. 440", "Rs. 500", "None of these"], answer: 0},
+  {q: "What percentage of passengers can change name in case of group reservation?", options: ["10%", "15%", "20%", "None of these"], answer: 0},
+  {q: "In case of train accident railway administration does not make alternate arrangement how much refund is given to passenger on fare?", options: ["Full fare refund", "Refund after deduct clerical charge", "25 % of fare will be refund", "50 % of fare will be refund"], answer: 0},
+  {q: "What is the minimum distance required from other stations for opening a halt station in non-suburban area?", options: ["5 KM", "10 KM", "20 KM", "None of these"], answer: 0},
+  {q: "Which warrant will be issued to military person when they travel in group or with family?", options: ["IAFT 1707", "IAFT 1720", "IAFT 1709", "None of these"], answer: 0},
+  {q: "Luggage ticket is issued in how many foils?", options: ["One", "Two", "Three", "None of these"], answer: 2},
+  {q: "In which sec. person suffering from contagious diseases are not permitted to travel by rail?", options: ["Sec. 55", "Sec. 56", "Sec. 57", "None of these"], answer: 1},
+  {q: "What is the minimum chargeable distance in executive class for TATKAL reservation?", options: ["100 KM", "250 KM", "500 KM", "None of these"], answer: 2},
+  {q: "Season ticket fare will be rounded of in next Rs. -", options: ["1", "2", "5", "None of these"], answer: 2},
+  {q: "Season ticket issued under millennium gift scheme is issued for maximum distance of -", options: ["100 KM", "150 KM", "200 KM", "None of these"], answer: 1},
+  {q: "What the Marginal allowance on FC season ticket?", options: ["5", "10", "15", "None of these"], answer: 1},
+  {q: "What is the ex-gratia payment in case of death in untoward incident?", options: ["Rs. 5,00,000", "Rs. 2,50,000", "Rs. 2,00,000", "Rs. 1,50,000"], answer: 3},
+  {q: "How much ex-gratia is paid in case of serious injury during train accident?", options: ["5 Lakh", "2.5 Lakh", "1.5 Lakh", "50,000"], answer: 1},
+  {q: "Maximum how many retiring rooms can be booked on a signal PNR reserved ticket?", options: ["One", "Two", "Three", "Four"], answer: 1},
+  {q: "What is the maximum time duration for which retiring room can be booked?", options: ["12 hours", "36 hours", "48 hours", "72 hours"], answer: 2},
+  {q: "How many days in advance the retiring rooms can be booked?", options: ["60 days", "90 days", "120 days", "None of these"], answer: 0},
+  {q: "What is the chargeable weight for booking a human dead body?", options: ["100 kg", "150 kg", "200 kg", "None of these"], answer: 2},
+  {q: "What is the cancellation charge if the retiring room booking is cancelled more than 2 days in advance of check in time?", options: ["20 %", "30 %", "50 %", "None of these"], answer: 0},
+  {q: "Who is authorised to extend the maximum distance limit for issue of season ticket?", options: ["Sr. DCM", "GM", "PCCM", "DRM"], answer: 2},
+  {q: "Minimum chargeable fare in FC Ordinary is -", options: ["Rs. 40", "Rs. 45", "Rs. 233", "None of these"], answer: 0},
+  {q: "Minimum fare for child in first class ordinary ticket is Rs. -", options: ["Rs. 225", "Rs. 45", "Rs. 233", "None of these"], answer: 1},
+  {q: "Minimum chargeable distance in FC M/Exp. is -", options: ["10 KM", "100 KM", "200 KM", "None of these"], answer: 0}
+];
+let timeLeft = 600; let timerInterval; let submitted = false;
+function renderQuestions() {
+  document.getElementById('quiz').innerHTML = questions.map((q, i) => `
+    <div class="question"><div class="q-num">Q${i+1}. ${q.q}</div><div class="options">
+    ${q.options.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${opt}</span></label>`).join('')}
+    </div></div>`).join('');
+}
+function startTimer() {
+  const timerEl = document.getElementById('timer'); const progressBar = document.getElementById('progressBar');
+  timerInterval = setInterval(() => {
+    timeLeft--; const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0'); const secs = (timeLeft % 60).toString().padStart(2, '0');
+    timerEl.textContent = `${mins}:${secs}`; progressBar.style.width = (timeLeft / 600 * 100) + '%';
+    if (timeLeft <= 120) timerEl.classList.add('warning'); if (timeLeft <= 60) { timerEl.classList.remove('warning'); timerEl.classList.add('danger'); }
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(true); }
+  }, 1000);
+}
+function submitQuiz(auto = false) {
+  if (submitted) return; submitted = true; clearInterval(timerInterval); document.getElementById('submitBtn').disabled = true;
+  let score = 0; let reviewHtml = '';
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`); const userAns = selected ? parseInt(selected.value) : -1;
+    const isCorrect = userAns === q.answer; if (isCorrect) score++;
+    reviewHtml += `<p class="${isCorrect ? 'correct' : 'wrong'}"><strong>Q${i+1}:</strong> ${q.q}<br>Your answer: ${userAns >= 0 ? String.fromCharCode(65+userAns) + '. ' + q.options[userAns] : 'Not answered'}<br>Correct: ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}</p>`;
+  });
+  document.getElementById('quiz').style.display = 'none'; document.getElementById('submitRow').style.display = 'none';
+  document.getElementById('result').style.display = 'block'; document.getElementById('scoreDisplay').textContent = `${score} / 25`;
+  document.getElementById('timeTaken').textContent = auto ? 'Time is up! Auto-submitted.' : `Time taken: ${Math.floor((600 - timeLeft)/60)}m ${(600 - timeLeft)%60}s`;
+  document.getElementById('review').innerHTML = reviewHtml;
+}
+renderQuestions(); startTimer();
+</script>
+</body>
+</html>
