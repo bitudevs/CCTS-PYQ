@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Question Bank – Indian Railways | Set 9</title>
+<style>
+:root{color-scheme:light;--navy:#205879;--blue:#205879;--pale:#eff4f9;--line:#e4e8ec;--green:#27b36a}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#252525;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.wrap{width:min(100%,900px);margin:0 auto;padding:18px 14px 36px}
+.top{background:var(--navy);color:#fff;text-align:center;border-radius:18px 18px 0 0;padding:38px 24px 34px}
+h1{max-width:760px;margin:0 auto 16px;font-size:clamp(25px,4.5vw,38px);line-height:1.45;font-weight:750}
+.sub{color:#e2edf4;margin:0;font-size:clamp(16px,2.6vw,22px)}
+.status{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+#timer{display:inline-block;color:var(--navy);background:#fff;border-radius:999px;padding:12px 34px;min-width:150px;font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.progress{height:10px;background:#d9e4e9;border-radius:99px;overflow:hidden;margin:22px 10px 0}
+#bar{height:100%;width:0%;background:var(--green);transition:width .2s}
+#quiz{background:#fff;padding:12px 34px 20px}
+.question{background:#fff;padding:26px 0 30px;margin:0;border:0;border-bottom:1px solid var(--line)}
+.qtitle{color:var(--blue);font-weight:750;font-size:clamp(19px,3vw,27px);line-height:1.5;margin:0 0 16px}
+.qnum{color:var(--blue);margin-right:5px}
+.option{display:flex;gap:15px;align-items:center;padding:16px 20px;min-height:72px;margin:10px 0;background:var(--pale);border:1px solid transparent;border-radius:14px;cursor:pointer;font-size:clamp(17px,2.7vw,24px)}
+.option:hover{background:#e8f0f8;border-color:#c7d8e8}
+.option:has(input:checked){background:#e5eef7;border-color:var(--blue)}
+.option input{flex:0 0 auto;width:22px;height:22px;margin:0 2px 0 0;accent-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0}
+button{border:0;border-radius:9px;padding:14px 22px;font-weight:700;cursor:pointer;font-size:16px}
+#submit{background:var(--navy);color:#fff}
+#reset{background:#e2e8f0;color:#172033}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}
+#result h2{margin-top:0;color:var(--navy)}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.correct{color:#15803d;font-weight:700}.wrong{color:#b91c1c;font-weight:700}
+.note{color:#64748b;font-size:13px;text-align:center;margin-top:18px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.top{padding:34px 18px 28px}#quiz{padding:8px 20px 16px}.question{padding:24px 0 28px}.option{min-height:68px;padding:14px 16px}}
+@media print{body{background:#fff}.actions{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Commercial Question Bank –<br>Indian Railways</h1>
+<p class="sub">MDZRTI-UDZ NWR Style | Set 9</p>
+<div class="status"><span id="timer" aria-live="off">10:00</span></div>
+<div class="progress" aria-label="Answer progress"><div id="bar"></div></div>
+</header>
+<form id="quiz" autocomplete="off"></form>
+<div class="actions"><button id="submit" type="button">Submit Test</button><button id="reset" type="button">Restart Test</button></div>
+<section id="result" aria-live="polite"></section>
+<p class="note">25 questions · 10 minutes · 1 mark each. The test submits automatically when time expires. Answers are evaluated in this browser and are not sent to a server.</p>
+</div>
+<script>
+const questions = [{"q": "When freight traffic booked to and from alternate goods sheds, ____charges are not levied.", "o": ["Development", "Terminal", "Congestion", "Supplementary"], "a": 1}, {"q": "ईओएल (EOL) िाइसडांग में सतरपाल के िाि ओपन िैगनोां को किर करने केसलए असतररक्त खाली Permitted Additional Free Time for covering Open Wagons with Tarpaulins at EOL Siding is ___", "o": ["4", "3", "2", "1"], "a": 3}, {"q": "The traffic excluded from the Short Lead Traffic Policy _____", "o": ["Coal & Coke", "Military", "RMC", "All of these"], "a": 3}, {"q": "Freight Concession for Short lead traffic from 0-50 Km is ____", "o": ["Nil", "10%", "25%", "50%"], "a": 3}, {"q": "Freight Concession for Short lead traffic of 51-75 Km is ____", "o": ["Nil", "10%", "25%", "50%"], "a": 2}, {"q": "Freight Concession for Short lead traffic from 76-90 Km is ____", "o": ["Nil", "10%", "25%", "50%"], "a": 1}, {"q": "Under Premium indent policy, customer shall be required to pay___% premium on normal freight and deposit in advance.", "o": ["5", "10", "15", "20"], "a": 2}, {"q": "_____ & _____ days in a week are nominated for according higher priority to traffic covered under Premium Indent Scheme.", "o": ["Monday & Friday", "Saturday & Sunday", "Wednesday & Saturday", "Tuesday & Friday"], "a": 0}, {"q": "The rightful demand of customer against the railways for payment of compensation for the loss of consignments is known as ______", "o": ["Exgratia", "Insurance", "Claim", "Damage"], "a": 2}, {"q": "Claims Prevention material consisting of__", "o": ["Rivets", "Grease-Compound", "Bituminized gunny strips", "All of these"], "a": 3}, {"q": "Causes of claims are ______", "o": ["Mis-despatch of goods", "Wrong deliveries", "Over carriage of goods", "All of these"], "a": 3}, {"q": "Effects of claims will be _______", "o": ["Leakage of Revenue", "Loss of good will", "Diversion of Traffic", "All of these"], "a": 3}, {"q": "Time limit for settlement of claims for shortages/damages/breakages of goods is____ months.", "o": ["3", "4", "5", "6"], "a": 0}, {"q": "Time limit for settlement of claims for partial delivery of packages is____ months", "o": ["3", "4", "5", "6"], "a": 1}, {"q": "Time limit for settlement of claims for Non-Delivery of wagons is____ months", "o": ["3", "4", "5", "6"], "a": 3}, {"q": "GM is empowered settling claims for compensation of Rs._________", "o": ["2,00,000", "50,000", "25,000", "None of these"], "a": 3}, {"q": "PCCM is empowered to settle claims upto value of Rs._________", "o": ["1,00,000", "2,00,000", "4,00,000", "8,00,000"], "a": 3}, {"q": "Dy.CCO is empowered to settle claims upto value of Rs._________", "o": ["1,00,000", "2,00,000", "4,00,000", "8,00,000"], "a": 1}, {"q": "SCM ___ रुपये के मुआिजे के दािोां को सनपटाने का असधकार है। SCM is empowered settling claims for compensation of Rs._________", "o": ["2,00,000", "50,000", "25,000", "None of these"], "a": 1}, {"q": "ACM is empowered to settle claims upto value of Rs._________", "o": ["1,00,000", "25,000", "50,000", "80,000"], "a": 1}, {"q": "SM is empowered to dispose off unconnected/unclaimed/undelivered consignments upto a value of Rs.______", "o": ["1,000/-", "2,000/-", "3,000/-", "5,000/-"], "a": 3}, {"q": "ACM is empowered to grant Open/Assessment delivery on value of consignments upto Rs._______", "o": ["10,000", "15,000", "25,000", "No limit"], "a": 3}, {"q": "Section_of Railway Act 1989 deals with the general responsibility of Railways.", "o": ["93", "94", "95", "96"], "a": 0}, {"q": "Section _____ of Railways Act 1989 deals with railways responsibility in case of Loss, Damage, Destruction and Deterioration of goods at sidings.", "o": ["91", "92", "93", "94"], "a": 3}, {"q": "___ Section of Railway Act 1989 deals with railway responsibility for Loss, Damage, Destruction, Deterioration and Non-delivery of goods due to delay in transit.", "o": ["93", "94", "95", "96"], "a": 2}];
+const form=document.getElementById('quiz'),result=document.getElementById('result');
+const timerEl=document.getElementById('timer'),bar=document.getElementById('bar');
+let remaining=600,interval=null,finished=false;
+function render(){
+ form.innerHTML=questions.map((item,i)=>`<section class="question"><p class="qtitle"><span class="qnum">Q${i+1}.</span>${item.q}</p>${item.o.map((opt,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${opt}</span></label>`).join('')}</section>`).join('');
+ form.addEventListener('change',updateProgress);updateProgress();
+}
+function updateProgress(){
+ const count=questions.reduce((n,_,i)=>n+(form.querySelector(`input[name="q${i}"]:checked`)?1:0),0);
+ bar.style.width=(count/questions.length*100)+'%';
+}
+function showTime(){
+ const m=Math.floor(remaining/60),s=remaining%60;
+ timerEl.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function submitTest(auto=false){
+ if(finished)return;finished=true;clearInterval(interval);
+ const answers=questions.map((_,i)=>{const el=form.querySelector(`input[name="q${i}"]:checked`);return el?Number(el.value):null});
+ const score=answers.reduce((n,a,i)=>n+(a===questions[i].a?1:0),0);
+ form.querySelectorAll('input').forEach(el=>el.disabled=true);
+ document.getElementById('submit').disabled=true;
+ result.style.display='block';
+ result.innerHTML=`<h2>Test submitted${auto?' automatically':''}</h2><p><strong>Score: ${score} / 25</strong> · Correct: ${score} · Incorrect/unanswered: ${25-score}</p><h3>Answer review</h3>${questions.map((item,i)=>{const ok=answers[i]===item.a;const your=answers[i]===null?'Not answered':`${String.fromCharCode(65+answers[i])}. ${item.o[answers[i]]}`;return `<div class="review"><strong>Q${i+1}. ${item.q}</strong><br>Your answer: ${your} — <span class="${ok?'correct':'wrong'}">${ok?'Correct':'Incorrect'}</span><br>Correct answer: <strong>${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</strong></div>`}).join('')}`;
+ result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function start(){
+ remaining=600;finished=false;result.style.display='none';result.innerHTML='';
+ document.getElementById('submit').disabled=false;
+ form.querySelectorAll('input').forEach(el=>{el.disabled=false;el.checked=false});
+ updateProgress();showTime();clearInterval(interval);
+ interval=setInterval(()=>{remaining--;showTime();if(remaining<=0)submitTest(true)},1000);
+}
+document.getElementById('submit').addEventListener('click',()=>submitTest(false));
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Restart the test? Your current answers will be cleared.'))start()});
+render();start();
+</script>
+</body></html>

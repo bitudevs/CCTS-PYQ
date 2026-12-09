@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Question Bank – Indian Railways | Set 2</title>
+<style>
+:root{color-scheme:light;--navy:#205879;--blue:#205879;--pale:#eff4f9;--line:#e4e8ec;--green:#27b36a}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#252525;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.wrap{width:min(100%,900px);margin:0 auto;padding:18px 14px 36px}
+.top{background:var(--navy);color:#fff;text-align:center;border-radius:18px 18px 0 0;padding:38px 24px 34px}
+h1{max-width:760px;margin:0 auto 16px;font-size:clamp(25px,4.5vw,38px);line-height:1.45;font-weight:750}
+.sub{color:#e2edf4;margin:0;font-size:clamp(16px,2.6vw,22px)}
+.status{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+#timer{display:inline-block;color:var(--navy);background:#fff;border-radius:999px;padding:12px 34px;min-width:150px;font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.progress{height:10px;background:#d9e4e9;border-radius:99px;overflow:hidden;margin:22px 10px 0}
+#bar{height:100%;width:0%;background:var(--green);transition:width .2s}
+#quiz{background:#fff;padding:12px 34px 20px}
+.question{background:#fff;padding:26px 0 30px;margin:0;border:0;border-bottom:1px solid var(--line)}
+.qtitle{color:var(--blue);font-weight:750;font-size:clamp(19px,3vw,27px);line-height:1.5;margin:0 0 16px}
+.qnum{color:var(--blue);margin-right:5px}
+.option{display:flex;gap:15px;align-items:center;padding:16px 20px;min-height:72px;margin:10px 0;background:var(--pale);border:1px solid transparent;border-radius:14px;cursor:pointer;font-size:clamp(17px,2.7vw,24px)}
+.option:hover{background:#e8f0f8;border-color:#c7d8e8}
+.option:has(input:checked){background:#e5eef7;border-color:var(--blue)}
+.option input{flex:0 0 auto;width:22px;height:22px;margin:0 2px 0 0;accent-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0}
+button{border:0;border-radius:9px;padding:14px 22px;font-weight:700;cursor:pointer;font-size:16px}
+#submit{background:var(--navy);color:#fff}
+#reset{background:#e2e8f0;color:#172033}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}
+#result h2{margin-top:0;color:var(--navy)}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.correct{color:#15803d;font-weight:700}.wrong{color:#b91c1c;font-weight:700}
+.note{color:#64748b;font-size:13px;text-align:center;margin-top:18px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.top{padding:34px 18px 28px}#quiz{padding:8px 20px 16px}.question{padding:24px 0 28px}.option{min-height:68px;padding:14px 16px}}
+@media print{body{background:#fff}.actions{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Commercial Question Bank –<br>Indian Railways</h1>
+<p class="sub">MDZRTI-UDZ NWR Style | Set 2</p>
+<div class="status"><span id="timer" aria-live="off">10:00</span></div>
+<div class="progress" aria-label="Answer progress"><div id="bar"></div></div>
+</header>
+<form id="quiz" autocomplete="off"></form>
+<div class="actions"><button id="submit" type="button">Submit Test</button><button id="reset" type="button">Restart Test</button></div>
+<section id="result" aria-live="polite"></section>
+<p class="note">25 questions · 10 minutes · 1 mark each. The test submits automatically when time expires. Answers are evaluated in this browser and are not sent to a server.</p>
+</div>
+<script>
+const questions = [{"q": "Refund of WDRF is given if wagons are not supplied within___ days of indenting.", "o": ["12", "10", "7", "5"], "a": 1}, {"q": "WDRF should be claimed within _____ years from the date of registration.", "o": ["1", "2", "3", "4"], "a": 2}, {"q": "The card holder which is NOT a category for exemption from payment of WDRF is", "o": ["Platinum", "Gold", "Silver", "Bronze"], "a": 3}, {"q": "When WDRF receipt is lost, refund is given on the authority of_________", "o": ["Indemnity Bond", "Letter to SM", "On application to PCCM", "No Refund"], "a": 0}, {"q": "______Traffic  is exempted from payment of WDRF.", "o": ["Container", "Military", "RMC", "All of these"], "a": 3}, {"q": "At congested goods shed if loading is not completed within 3 times of the permissible free time, then ____ number of pending indents is cancelled.", "o": ["1", "2", "3", "None"], "a": 1}, {"q": "If wheat indent for Ports is cancelled within ___days, then WDRF will be forfeited.", "o": ["10", "15", "20", "30"], "a": 3}, {"q": "Refund of WDRF paid through Credit Note is given by _______", "o": ["PFA", "PCCM", "Sr.DFM", "Sr.DCM"], "a": 1}, {"q": "Minimum distance for charging of goods traffic is ___ Km.", "o": ["50", "100", "150", "200"], "a": 1}, {"q": "Railway Risk Rate is __ more than Owners Risk Rate.", "o": ["10%", "15%", "20%", "30%"], "a": 2}, {"q": "As per Section____, Route Rationalization Scheme instructions are to be followed.", "o": ["70", "71", "72", "73"], "a": 1}, {"q": "Route rationalization scheme is applicable for movement of goods traffic in wagonloads and train loads except for ___________", "o": ["ODC", "POL traffic", "Edible Salt", "All of these"], "a": 3}, {"q": "Which of the following is not a route for movement of freight traffic ____", "o": ["Excepted CC +6", "CC +6", "CC + 8", "CC +10"], "a": 3}, {"q": "Maximum ____________commodities can be clubbed in a wagon.", "o": ["2", "12", "4", "5"], "a": 0}, {"q": "Change of Commodity(at other than private sidings)  ______", "o": ["Permitted within the same priority", "Permitted in high priority", "Permitted in the lowest priority", "Not permitted"], "a": 3}, {"q": "A maximum of ___ RR’s can be issued per wagon.", "o": ["8", "10", "12", "14"], "a": 2}, {"q": "Rupees______ extra is collected for each additional Railway Receipt.", "o": ["100", "300", "500", "1000"], "a": 1}, {"q": "डुप्लीकेटरेलिेरिीद (RR) ______ Duplicate Railway Receipt _____", "o": ["Issued on permission from DRM", "Shall not be issued", "Issued on permission from DCM", "Issued on permission from CCM"], "a": 1}, {"q": "The Railway Administration shall deliver consignment on submission of Railway Receipt as per section ___ of Railway Act 1989.", "o": ["76", "77", "78", "79"], "a": 0}, {"q": "Packing facilitates ___", "o": ["Easy handling", "Saving of space", "Safety of goods", "All of these"], "a": 3}, {"q": "Specific Packing conditions are of______types", "o": ["3", "5", "6", "4"], "a": 2}, {"q": "Special Packing conditions are of ______types", "o": ["4", "5", "3", "6"], "a": 2}, {"q": "Wagon labels are _____", "o": ["Seal labels", "Pocket labels", "Paste on labels", "All these"], "a": 3}, {"q": "Pictorial labels are ________", "o": ["Educative", "Caution", "Both A & B", "None"], "a": 2}, {"q": "A label with ‘goblet’ is used for __________ goods.", "o": ["Explosive", "Dangerous", "Offensive", "Fragile"], "a": 3}];
+const form=document.getElementById('quiz'),result=document.getElementById('result');
+const timerEl=document.getElementById('timer'),bar=document.getElementById('bar');
+let remaining=600,interval=null,finished=false;
+function render(){
+ form.innerHTML=questions.map((item,i)=>`<section class="question"><p class="qtitle"><span class="qnum">Q${i+1}.</span>${item.q}</p>${item.o.map((opt,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${opt}</span></label>`).join('')}</section>`).join('');
+ form.addEventListener('change',updateProgress);updateProgress();
+}
+function updateProgress(){
+ const count=questions.reduce((n,_,i)=>n+(form.querySelector(`input[name="q${i}"]:checked`)?1:0),0);
+ bar.style.width=(count/questions.length*100)+'%';
+}
+function showTime(){
+ const m=Math.floor(remaining/60),s=remaining%60;
+ timerEl.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function submitTest(auto=false){
+ if(finished)return;finished=true;clearInterval(interval);
+ const answers=questions.map((_,i)=>{const el=form.querySelector(`input[name="q${i}"]:checked`);return el?Number(el.value):null});
+ const score=answers.reduce((n,a,i)=>n+(a===questions[i].a?1:0),0);
+ form.querySelectorAll('input').forEach(el=>el.disabled=true);
+ document.getElementById('submit').disabled=true;
+ result.style.display='block';
+ result.innerHTML=`<h2>Test submitted${auto?' automatically':''}</h2><p><strong>Score: ${score} / 25</strong> · Correct: ${score} · Incorrect/unanswered: ${25-score}</p><h3>Answer review</h3>${questions.map((item,i)=>{const ok=answers[i]===item.a;const your=answers[i]===null?'Not answered':`${String.fromCharCode(65+answers[i])}. ${item.o[answers[i]]}`;return `<div class="review"><strong>Q${i+1}. ${item.q}</strong><br>Your answer: ${your} — <span class="${ok?'correct':'wrong'}">${ok?'Correct':'Incorrect'}</span><br>Correct answer: <strong>${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</strong></div>`}).join('')}`;
+ result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function start(){
+ remaining=600;finished=false;result.style.display='none';result.innerHTML='';
+ document.getElementById('submit').disabled=false;
+ form.querySelectorAll('input').forEach(el=>{el.disabled=false;el.checked=false});
+ updateProgress();showTime();clearInterval(interval);
+ interval=setInterval(()=>{remaining--;showTime();if(remaining<=0)submitTest(true)},1000);
+}
+document.getElementById('submit').addEventListener('click',()=>submitTest(false));
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Restart the test? Your current answers will be cleared.'))start()});
+render();start();
+</script>
+</body></html>

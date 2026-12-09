@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Question Bank – Indian Railways | Set 7</title>
+<style>
+:root{color-scheme:light;--navy:#205879;--blue:#205879;--pale:#eff4f9;--line:#e4e8ec;--green:#27b36a}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#252525;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.wrap{width:min(100%,900px);margin:0 auto;padding:18px 14px 36px}
+.top{background:var(--navy);color:#fff;text-align:center;border-radius:18px 18px 0 0;padding:38px 24px 34px}
+h1{max-width:760px;margin:0 auto 16px;font-size:clamp(25px,4.5vw,38px);line-height:1.45;font-weight:750}
+.sub{color:#e2edf4;margin:0;font-size:clamp(16px,2.6vw,22px)}
+.status{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+#timer{display:inline-block;color:var(--navy);background:#fff;border-radius:999px;padding:12px 34px;min-width:150px;font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.progress{height:10px;background:#d9e4e9;border-radius:99px;overflow:hidden;margin:22px 10px 0}
+#bar{height:100%;width:0%;background:var(--green);transition:width .2s}
+#quiz{background:#fff;padding:12px 34px 20px}
+.question{background:#fff;padding:26px 0 30px;margin:0;border:0;border-bottom:1px solid var(--line)}
+.qtitle{color:var(--blue);font-weight:750;font-size:clamp(19px,3vw,27px);line-height:1.5;margin:0 0 16px}
+.qnum{color:var(--blue);margin-right:5px}
+.option{display:flex;gap:15px;align-items:center;padding:16px 20px;min-height:72px;margin:10px 0;background:var(--pale);border:1px solid transparent;border-radius:14px;cursor:pointer;font-size:clamp(17px,2.7vw,24px)}
+.option:hover{background:#e8f0f8;border-color:#c7d8e8}
+.option:has(input:checked){background:#e5eef7;border-color:var(--blue)}
+.option input{flex:0 0 auto;width:22px;height:22px;margin:0 2px 0 0;accent-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0}
+button{border:0;border-radius:9px;padding:14px 22px;font-weight:700;cursor:pointer;font-size:16px}
+#submit{background:var(--navy);color:#fff}
+#reset{background:#e2e8f0;color:#172033}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}
+#result h2{margin-top:0;color:var(--navy)}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.correct{color:#15803d;font-weight:700}.wrong{color:#b91c1c;font-weight:700}
+.note{color:#64748b;font-size:13px;text-align:center;margin-top:18px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.top{padding:34px 18px 28px}#quiz{padding:8px 20px 16px}.question{padding:24px 0 28px}.option{min-height:68px;padding:14px 16px}}
+@media print{body{background:#fff}.actions{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Commercial Question Bank –<br>Indian Railways</h1>
+<p class="sub">MDZRTI-UDZ NWR Style | Set 7</p>
+<div class="status"><span id="timer" aria-live="off">10:00</span></div>
+<div class="progress" aria-label="Answer progress"><div id="bar"></div></div>
+</header>
+<form id="quiz" autocomplete="off"></form>
+<div class="actions"><button id="submit" type="button">Submit Test</button><button id="reset" type="button">Restart Test</button></div>
+<section id="result" aria-live="polite"></section>
+<p class="note">25 questions · 10 minutes · 1 mark each. The test submits automatically when time expires. Answers are evaluated in this browser and are not sent to a server.</p>
+</div>
+<script>
+const questions = [{"q": "DDM should be issued within ___ hours from the time of opening of the wagon", "o": ["3", "4", "5", "6"], "a": 3}, {"q": "At destination, if a consignment remains undelivered for ____ days then an entry should be made in the Liability Register.", "o": ["2", "5", "7", "10"], "a": 2}, {"q": "Weekly Inventory of goods should be taken on _____", "o": ["Monday", "Sunday", "Friday", "Wednesday"], "a": 1}, {"q": "Sale notices are served under section ___ of Railways Act 1989.", "o": ["81,82", "82, 83", "83, 84", "84, 85"], "a": 2}, {"q": "Joint Survey Report is submitted to ____", "o": ["PCCM", "CCO", "DCM", "ACM"], "a": 1}, {"q": "Explosives & Dangerous goods are classified into ____ groups", "o": ["6", "7", "8", "9"], "a": 3}, {"q": "For booking of explosives _____ is required.", "o": ["Form 8", "Form 16", "Form 24", "Form 32"], "a": 1}, {"q": "_____ Colour Forwarding note is executed for the carriage of dangerous goods.", "o": ["Red", "Yellow", "Pink", "Voilet"], "a": 2}, {"q": "Each package of Explosive & Dangerous goods should not exceed ____ kgs.", "o": ["35", "50", "100", "150"], "a": 1}, {"q": "Maximum number of explosive wagons which can be carried in a goods train is_", "o": ["3", "5", "10", "20"], "a": 2}, {"q": "Maximum number of explosive wagons which can be carried in a mixed train is _", "o": ["10", "7", "3", "5"], "a": 2}, {"q": "Explosives and other dangerous goods should be brought to railway premises only after giving a notice of ____ hours.", "o": ["12", "24", "36", "48"], "a": 3}, {"q": "As per section ___ of Railways Act 1989, unauthorisedly bringing the dangerous goods on a Railway is punishable.", "o": ["163", "164", "165", "166"], "a": 1}, {"q": "Dangerous and hazardous goods which are not listed in goods tariff but are available in Red Tariff are charged at class _____", "o": ["200", "180", "170", "160"], "a": 0}, {"q": "Heroine and Opium are known as ______", "o": ["Contraband goods", "Intoxicating drugs", "Dangerous goods", "None"], "a": 1}, {"q": "Arms and Ammunitions are known as _____", "o": ["Contraband goods", "Intoxicating drugs", "Dangerousgoods", "None"], "a": 0}, {"q": "To prevent damage by wet ___ inches Gap should be left along the wagon walls inside the wagon", "o": ["4", "5", "6", "8"], "a": 2}, {"q": "To prevent pilferage through gaps between flap doors, ___ inches space should be provided near the wagon doors.", "o": ["14", "15", "16", "18"], "a": 3}, {"q": "Persons who desire to book animals by rail should give at least ____ hrs advance notice to SM.", "o": ["24", "48", "60", "72"], "a": 0}, {"q": "Free time for removal of Live stock (Booked under goods) from Railway premises is___ hours after expiry of Free time for loading /Unloading.", "o": ["3", "4", "5", "12"], "a": 0}, {"q": "Live Stock booked under Train Load is charged at Class ____", "o": ["LR1", "LR2", "LR3", "LR3A"], "a": 2}, {"q": "Wharfage charges levied for Live Stock booked under goods is Rs. per head, per  hour or part thereof", "o": ["5", "10", "15", "20"], "a": 0}, {"q": "Break journey is allowed for animals after traveling a distance of ___ Km.", "o": ["160", "200", "320", "500"], "a": 2}, {"q": "Livestock can be allowed for break journey at any junction or important station for ___ hrs.", "o": ["12", "24", "36", "48"], "a": 1}, {"q": "Live Stock (under goods) shall be removed from railway premises within ___ hrs from the time of their arrival at destination.", "o": ["12", "24", "36", "48"], "a": 0}];
+const form=document.getElementById('quiz'),result=document.getElementById('result');
+const timerEl=document.getElementById('timer'),bar=document.getElementById('bar');
+let remaining=600,interval=null,finished=false;
+function render(){
+ form.innerHTML=questions.map((item,i)=>`<section class="question"><p class="qtitle"><span class="qnum">Q${i+1}.</span>${item.q}</p>${item.o.map((opt,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${opt}</span></label>`).join('')}</section>`).join('');
+ form.addEventListener('change',updateProgress);updateProgress();
+}
+function updateProgress(){
+ const count=questions.reduce((n,_,i)=>n+(form.querySelector(`input[name="q${i}"]:checked`)?1:0),0);
+ bar.style.width=(count/questions.length*100)+'%';
+}
+function showTime(){
+ const m=Math.floor(remaining/60),s=remaining%60;
+ timerEl.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function submitTest(auto=false){
+ if(finished)return;finished=true;clearInterval(interval);
+ const answers=questions.map((_,i)=>{const el=form.querySelector(`input[name="q${i}"]:checked`);return el?Number(el.value):null});
+ const score=answers.reduce((n,a,i)=>n+(a===questions[i].a?1:0),0);
+ form.querySelectorAll('input').forEach(el=>el.disabled=true);
+ document.getElementById('submit').disabled=true;
+ result.style.display='block';
+ result.innerHTML=`<h2>Test submitted${auto?' automatically':''}</h2><p><strong>Score: ${score} / 25</strong> · Correct: ${score} · Incorrect/unanswered: ${25-score}</p><h3>Answer review</h3>${questions.map((item,i)=>{const ok=answers[i]===item.a;const your=answers[i]===null?'Not answered':`${String.fromCharCode(65+answers[i])}. ${item.o[answers[i]]}`;return `<div class="review"><strong>Q${i+1}. ${item.q}</strong><br>Your answer: ${your} — <span class="${ok?'correct':'wrong'}">${ok?'Correct':'Incorrect'}</span><br>Correct answer: <strong>${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</strong></div>`}).join('')}`;
+ result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function start(){
+ remaining=600;finished=false;result.style.display='none';result.innerHTML='';
+ document.getElementById('submit').disabled=false;
+ form.querySelectorAll('input').forEach(el=>{el.disabled=false;el.checked=false});
+ updateProgress();showTime();clearInterval(interval);
+ interval=setInterval(()=>{remaining--;showTime();if(remaining<=0)submitTest(true)},1000);
+}
+document.getElementById('submit').addEventListener('click',()=>submitTest(false));
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Restart the test? Your current answers will be cleared.'))start()});
+render();start();
+</script>
+</body></html>
