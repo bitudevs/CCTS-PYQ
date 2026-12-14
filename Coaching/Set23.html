@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commercial Question Bank – Set 23 | MDZRTI-UDZ NWR</title>
+<style>
+  :root {
+    --primary: #1a5276;
+    --primary-dark: #0e2f44;
+    --accent: #2980b9;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1c2833;
+    --muted: #5d6d7e;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --border: #d5dbdb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 1.25rem 1rem 1.5rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .header .sub {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .timer-wrap {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .timer {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(4px);
+    border-radius: 999px;
+    padding: 0.45rem 1.4rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    min-width: 110px;
+    text-align: center;
+  }
+  .timer.warning { background: #e67e22; }
+  .timer.danger  { background: #c0392b; animation: pulse 0.8s infinite; }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 3px;
+    margin-top: 1rem;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #2ecc71;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .question-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.35rem 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .q-num {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.3px;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #fafbfc;
+  }
+  .option:hover {
+    border-color: var(--accent);
+    background: #eaf2f8;
+  }
+  .option.selected {
+    border-color: var(--accent);
+    background: #d6eaf8;
+  }
+  .option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+  .option label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .footer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    z-index: 50;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: #1f6aa5; }
+  .btn-secondary {
+    background: #ecf0f1;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #d5dbdb; }
+  .answered-count {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .result-screen {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .result-screen.show { display: block; }
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--success) 0%, #ecf0f1 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+  .score-circle::before {
+    content: '';
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: white;
+    border-radius: 50%;
+  }
+  .score-text {
+    position: relative;
+    z-index: 1;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+  .result-details {
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .correct { color: var(--success); font-weight: 600; }
+  .wrong { color: var(--danger); font-weight: 600; }
+  .review-q {
+    margin-top: 1rem;
+    padding: 0.9rem;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border-left: 4px solid #bbb;
+  }
+  .review-q.correct-ans { border-left-color: var(--success); }
+  .review-q.wrong-ans { border-left-color: var(--danger); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header" id="header">
+  <h1>Commercial Question Bank – Indian Railways</h1>
+  <div class="sub">MDZRTI-UDZ NWR Style | Set 23</div>
+  <div class="timer-wrap">
+    <div class="timer" id="timer">10:00</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+</div>
+
+<div class="container" id="quiz-container">
+  <!-- Questions will be injected here -->
+</div>
+
+<div class="footer-bar" id="footer">
+  <span class="answered-count" id="answered-count">Answered: 0 / 25</span>
+  <div>
+    <button class="btn btn-secondary" id="btn-prev" onclick="prevQ()" style="display:none">Previous</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextQ()">Next</button>
+    <button class="btn btn-primary" id="btn-submit" onclick="submitQuiz()" style="display:none; background:#27ae60">Submit</button>
+  </div>
+</div>
+
+<div class="container result-screen" id="result-screen">
+  <h2 style="margin-bottom:0.5rem">Quiz Completed!</h2>
+  <p style="color:var(--muted); margin-bottom:1.5rem" id="time-taken"></p>
+  <div class="score-circle" id="score-circle">
+    <div class="score-text" id="score-text">0/25</div>
+  </div>
+  <div class="result-details" id="result-details"></div>
+  <button class="btn btn-primary" style="margin-top:1.5rem" onclick="location.reload()">Try Again</button>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "What is tenure of food plaza according to the catering policy 2017?",
+    options: ["9 years", "5 years", "10 years", "3 years"],
+    ans: 0
+  },
+  {
+    q: "How much charge is taken if a goat found un book in sleeper class coach ?",
+    options: ["Scale L + 25 % freight of total distance", "3-time freight of scale L for detected point", "6-time freight of scale L up to detected point of 40 kg", "6-time freight of scale L for whole distance of 40 kg"],
+    ans: 2
+  },
+  {
+    q: "What commission is admissible to YTSK on non AC tickets per passenger ?",
+    options: ["Rs. 30", "Rs. 40", "Rs. 80", "Rs. 120"],
+    ans: 0
+  },
+  {
+    q: "? What is the validity of half set PTO ?",
+    options: ["5 months", "4 months", "2 months", "One month"],
+    ans: 0
+  },
+  {
+    q: "In parcel leasing the earnest money is taken equal to .. of total contract value.?",
+    options: ["25 %", "15 %", "10 %", "5 %"],
+    ans: 3
+  },
+  {
+    q: "? Who are the member of Divisional Empowered committee (DEC) under station to station (STS) policy ?",
+    options: ["Sr. DCM & Sr. DOM", "Sr. DCM & Sr. DFM", "CMI & TIA", "CMI & TI"],
+    ans: 2
+  },
+  {
+    q: "( ) ? How many paid halt are permitted on journey of 1000 KM block in case of special train on FTR ?",
+    options: ["Four", "Three", "Two", "One"],
+    ans: 1
+  },
+  {
+    q: "ecode FSSAI -?",
+    options: ["Food safety & standard authority of India", "Food standard safety authority of India", "Final safety standard authority of India", "None of these"],
+    ans: 0
+  },
+  {
+    q: "How much ex-gratia amount given provision on minor injury in train accident ?",
+    options: ["Rs. 5,000", "Rs. 50,000", "Rs. 1.5 Lac", "Rs. 2.5 Lac"],
+    ans: 1
+  },
+  {
+    q: "How long can the travel period be extended under VIKALP scheme ?",
+    options: ["72 Hours", "48 Hours", "24 Hours", "None of these"],
+    ans: 0
+  },
+  {
+    q: "Who is the monitoring officer for complaint at Division level ?",
+    options: ["Sr. DFM", "Sr. DCM", "ADRM", "PRO"],
+    ans: 2
+  },
+  {
+    q: "dvance parcel booking can be obtained up to how any days for train service SLRs ?",
+    options: ["30 days", "60 days", "90 days", "120 days"],
+    ans: 2
+  },
+  {
+    q: "Which foil given to train manager of luggage ticket ?",
+    options: ["First", "Second", "Third", "None of these"],
+    ans: 2
+  },
+  {
+    q: "? What is the time limit for submitting first request for waiver of Demurrage charge from the accrual date to SS/ CGS ?",
+    options: ["Within 30 days", "Within 15 days", "Within 10 days", "Within 5 days"],
+    ans: 2
+  },
+  {
+    q: "What is the cancellation charge for luggage ticket if surrender for cancellation before dispatch of luggage from starting station ?",
+    options: ["Rs. 30 per luggage ticket", "Rs. 20 per luggage ticket", "Rs. 10 per luggage ticket", "Rs. 5 per luggage ticket"],
+    ans: 3
+  },
+  {
+    q: "What is the validity of complimentary pass issued to licence porter (Sahayak) ?",
+    options: ["4 months", "3 months", "2 months", "5 months"],
+    ans: 3
+  },
+  {
+    q: "In how much time the revision back the passenger amenities of station ?",
+    options: ["20 Years", "7 Years", "15 Years", "5 Years"],
+    ans: 3
+  },
+  {
+    q: "For what value of parcel booking, it is mandatory to submit e-waybill ?",
+    options: ["Less than Rs. 50,000 value", "More than Rs. 50,000 value", "Less than Rs. 1,00,000 value", "More than Rs. 1,00,000 value"],
+    ans: 1
+  },
+  {
+    q: "Who is the representative of Account department on Divisional Level ?",
+    options: ["DRM", "Sr DFM", "PFA", "Dy. CAO"],
+    ans: 1
+  },
+  {
+    q: "Rail Shakti product is related to which of the following ?",
+    options: ["Railway Loco", "Remittance of Railway cash in bank account", "Employment", "Online booking of special Train"],
+    ans: 1
+  },
+  {
+    q: "Up to what time limit full fare can be refunded on confirm reserved tickets in case of cancellation of train ?",
+    options: ["Up to 3 days", "Up to 24 hrs", "Till departure", "Up to 30 days"],
+    ans: 0
+  },
+  {
+    q: "Which of the following articles is not accepted as luggage ?",
+    options: ["Traditional", "House hold", "Explosive", "One of these"],
+    ans: 2
+  },
+  {
+    q: "ecode CONCERT -?",
+    options: ["Country wide Central networking Enhanced Reservation", "Country wide Network of Computerised Enhanced Reservation and Ticketing", "Country wide National Computerised Extra Reservation and Tickets", "Country wide Network of Centralised Enhanced Reservation and Ticketing"],
+    ans: 1
+  },
+  {
+    q: "What penalty charges are recovered from the lease holder if number of packages in excess of manifesto is found in leased SLR ?",
+    options: ["Rs. 15,000", "Rs. 10,000", "Rs. 50,000", "Rs. 5,000"],
+    ans: 3
+  },
+  {
+    q: "Decode POET -",
+    options: ["Passenger operated enquiry terminal", "Pass optional extra terminal", "Passenger outward enquiry terminal", "None of these"],
+    ans: 0
+  }
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let timeLeft = 600; // 10 minutes
+let timerInterval = null;
+let startTime = Date.now();
+let submitted = false;
+
+function renderQuestion() {
+  const container = document.getElementById('quiz-container');
+  const q = questions[current];
+  let html = `
+    <div class="question-card">
+      <div class="q-num">Q${current + 1} of ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+  `;
+  q.options.forEach((opt, i) => {
+    const checked = answers[current] === i ? 'checked' : '';
+    const selected = answers[current] === i ? 'selected' : '';
+    html += `
+      <div class="option ${selected}" onclick="selectOption(${i})">
+        <input type="radio" name="q${current}" value="${i}" ${checked} onchange="selectOption(${i})">
+        <label>${String.fromCharCode(65 + i)}. ${opt}</label>
+      </div>
+    `;
+  });
+  html += `</div></div>`;
+  container.innerHTML = html;
+
+  document.getElementById('btn-prev').style.display = current === 0 ? 'none' : 'inline-block';
+  document.getElementById('btn-next').style.display = current === questions.length - 1 ? 'none' : 'inline-block';
+  document.getElementById('btn-submit').style.display = current === questions.length - 1 ? 'inline-block' : 'none';
+
+  updateProgress();
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  renderQuestion();
+  updateAnsweredCount();
+}
+
+function nextQ() {
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  }
+}
+
+function prevQ() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function updateProgress() {
+  const pct = ((current + 1) / questions.length) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+function updateAnsweredCount() {
+  const count = answers.filter(a => a !== null).length;
+  document.getElementById('answered-count').textContent = `Answered: ${count} / ${questions.length}`;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    const el = document.getElementById('timer');
+    el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if (timeLeft <= 60) el.classList.add('danger');
+    else if (timeLeft <= 180) el.classList.add('warning');
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function submitQuiz() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  document.getElementById('header').classList.add('hidden');
+  document.getElementById('footer').classList.add('hidden');
+  document.getElementById('quiz-container').classList.add('hidden');
+  document.getElementById('result-screen').classList.add('show');
+
+  let score = 0;
+  let reviewHtml = '';
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.ans;
+    if (isCorrect) score++;
+    const userText = userAns !== null ? String.fromCharCode(65 + userAns) + '. ' + q.options[userAns] : 'Not answered';
+    const correctText = String.fromCharCode(65 + q.ans) + '. ' + q.options[q.ans];
+    reviewHtml += `
+      <div class="review-q ${isCorrect ? 'correct-ans' : 'wrong-ans'}">
+        <strong>Q${i+1}.</strong> ${q.q}<br>
+        <span class="${isCorrect ? 'correct' : 'wrong'}">Your answer: ${userText}</span><br>
+        <span class="correct">Correct: ${correctText}</span>
+      </div>
+    `;
+  });
+
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const em = Math.floor(elapsed / 60);
+  const es = elapsed % 60;
+  document.getElementById('time-taken').textContent = `Time taken: ${em}m ${es}s`;
+  document.getElementById('score-text').textContent = `${score}/${questions.length}`;
+  const pct = (score / questions.length) * 100;
+  document.getElementById('score-circle').style.background = `conic-gradient(var(--success) ${pct}%, #ecf0f1 ${pct}%)`;
+
+  document.getElementById('result-details').innerHTML = `
+    <div class="result-row"><span>Correct</span><span class="correct">${score}</span></div>
+    <div class="result-row"><span>Wrong / Skipped</span><span class="wrong">${questions.length - score}</span></div>
+    <div class="result-row"><span>Percentage</span><span>${pct.toFixed(1)}%</span></div>
+    ${reviewHtml}
+  `;
+}
+
+// Init
+renderQuestion();
+updateAnsweredCount();
+startTimer();
+</script>
+</body>
+</html>
