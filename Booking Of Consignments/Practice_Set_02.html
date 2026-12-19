@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Set 02 – Railway Commercial: Other Consignments</title>
+<style>
+:root{--p:#0d9488;--p2:#14b8a6;--dk:#0f4c47;--soft:#ecfdf5;--line:#cdeae4;--bg:#f3faf8;--tx:#12302d;--mut:#5b7f7a;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+header{background:linear-gradient(135deg,var(--dk),var(--p));color:#fff;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px rgba(13,148,136,.25)}
+header h1{font-size:1rem;margin:0;font-weight:600}
+header small{opacity:.85}
+.timer{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.15);padding:4px 14px;border-radius:12px;letter-spacing:1px}
+.timer.low{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.bar{height:6px;background:var(--line);border-radius:6px;margin:14px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--p2);transition:width .25s}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(13,148,136,.07)}
+.count{color:var(--p);font-weight:600;font-size:.9rem;margin-bottom:6px}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.15s;background:#fff}
+.opt:hover{border-color:var(--p2);background:var(--soft)}
+.opt:has(input:checked){border-color:var(--p);background:var(--soft);box-shadow:0 0 0 2px rgba(13,148,136,.15)}
+.opt input{accent-color:var(--p);margin-top:5px;width:18px;height:18px;flex:none}
+.opt b{color:var(--p);min-width:20px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:var(--p);color:#fff;transition:.15s}
+button:hover{background:var(--dk)}
+button.sec{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+button.sec:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,.opt:focus-within{outline:3px solid var(--p2);outline-offset:2px}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.pal button,.chip{width:36px;height:36px;padding:0;border-radius:10px;font-size:.85rem;background:#fff;color:var(--tx);border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.pal button.ans{background:var(--soft);border-color:var(--p);color:var(--dk)}
+.pal button.cur{background:var(--p);color:#fff;border-color:var(--p)}
+.score{text-align:center}
+.big{font-size:3rem;font-weight:800;color:var(--p);margin:4px 0}
+.chip.c{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chip.w{background:var(--bad);color:#fff;border-color:var(--bad)}
+.chip.s{background:#e5e7eb;color:#374151}
+.stats{display:flex;justify-content:center;gap:18px;color:var(--mut);margin-bottom:12px;flex-wrap:wrap}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.rv{border-left:5px solid var(--line);margin-top:14px}
+.rv.c{border-left-color:var(--ok)}.rv.w{border-left-color:var(--bad)}.rv.s{border-left-color:#9ca3af}
+.rv p{margin:6px 0;font-size:.95rem}
+.tag{font-weight:700}.tag.c{color:var(--ok)}.tag.w{color:var(--bad)}.tag.s{color:#6b7280}
+.hide{display:none}
+@media(max-width:480px){.timer{font-size:1.6rem}header h1{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div><h1>Practice Set 02</h1><small>Railway Commercial · Q26–52</small></div>
+  <div class="timer" id="timer" aria-live="off">10:00</div>
+ </header>
+
+ <main id="test">
+  <div class="bar"><i id="prog"></i></div>
+  <section class="card">
+   <div class="count" id="count"></div>
+   <p class="q" id="qtext"></p>
+   <div id="opts" role="radiogroup"></div>
+   <div class="nav">
+    <button class="sec" id="prev">Previous</button>
+    <button id="next">Next</button>
+   </div>
+   <div class="pal" id="pal"></div>
+   <div class="acts"><button class="sec" id="submit">Submit test</button></div>
+  </section>
+ </main>
+
+ <main id="result" class="hide">
+  <section class="card score">
+   <div id="msg" style="color:var(--mut)"></div>
+   <div class="big" id="sc"></div>
+   <div class="stats" id="stats"></div>
+   <div class="pal" id="chips" style="justify-content:center"></div>
+   <div class="acts">
+    <button id="rvBtn">Review answers</button>
+    <button class="sec" id="retake">Retake test</button>
+   </div>
+  </section>
+  <div id="review" class="hide"></div>
+ </main>
+</div>
+
+<script>
+// [question, [options], index of correct option]  — answers taken from the printed key
+const DATA=[
+["Is Military exempted from GST?", ["Yes", "No", "Not for all items", "None of the above"], 0],
+["What is the rate of Development charge on Military goods?", ["At 10% rebate on public traffic", "As applicable to public traffic", "At 20% rebate on public traffic", "None of the above"], 1],
+["On which authority are Military goods booked?", ["IAFT-1311", "IAFT-1417", "IAFT-1921", "IAFT-1711"], 3],
+["Is wagon registration fee levied on Military goods?", ["Yes", "No", "Not for all items", "None of the above"], 1],
+["For the purpose of calculating Postal haulage charge, a BG coach will be charged for ___.", ["36 berths", "48 berths", "72 berths", "84 berths"], 2],
+["For the purpose of calculating Postal haulage charge, an MG coach will be charged for ___.", ["36 berths", "48 berths", "72 berths", "64 berths"], 3],
+["What is the haulage charge for postal traffic up to 500 KMs?", ["82 paise per KM per berth", "87 paise per KM per berth", "92 paise per KM per berth", "Rs. 1.26 per KM per berth"], 3],
+["What is the haulage charge for postal traffic for 501 – 1000 KMs?", ["62 paise per KM per berth", "67 paise per KM per berth", "72 paise per KM per berth", "80 paise per KM per berth"], 3],
+["What is the haulage charge for postal traffic for 1001 or above KMs?", ["52 paise per KM per berth", "57 paise per KM per berth", "68 paise per KM per berth", "67 paise per KM per berth, minimum Rs. 620"], 3],
+["For which distance are charges for a postal van charged?", ["From point of attachment to destination", "From point of attachment to the point of detachment", "From originating to destination station", "None of the above"], 1],
+["Advance booking of Retiring Room can be done only on ___?", ["Confirmed ticket", "Confirmed or RAC ticket", "Any reserved ticket for a journey of more than 500 Kms", "None of the above"], 1],
+["How many retiring rooms can be booked on one PRS ticket?", ["Two", "Three", "Maximum Three", "Four"], 2],
+["When can a UTS ticket holder avail the facility of advance reservation of Retiring Room?", ["Confirmed ticket", "Confirmed or RAC ticket", "If distance is more than 500 Kms", "None of the above"], 2],
+["If the journey ticket is cancelled, reservation of Retiring Room will automatically be ___?", ["Determined to be cancelled", "Cancelled", "Extended for further time for journey", "None of the above"], 1],
+["What is the cancellation charge for a Retiring Room ticket, if cancellation is 48 hours in advance of the day of occupation?", ["5%", "10%", "12%", "18%"], 1],
+["What is the cancellation charge for a Retiring Room ticket, if cancellation is less than 48 hours in advance of the day of occupation?", ["25%", "30%", "40%", "50%"], 3],
+["What is the cancellation charge for cancelling reservation of a retiring room on the day of occupation?", ["60%", "70%", "75%", "No refund"], 3],
+["What amount will be refunded if Railway is not able to provide a Retiring Room even after advance reservation?", ["80%", "85%", "95%", "Full refund will be given"], 3],
+["How will refund of retiring room charges be given if the train is running late and the passenger does not want to use it?", ["80%", "85%", "95%", "Full refund will be given"], 3],
+["When should a passenger occupy a Retiring Room reserved in advance?", ["Within one hour of scheduled arrival of train", "Within one hour of actual arrival of train", "Within 45 minutes of actual arrival of train", "None of the above"], 1],
+["What action will be taken if the passenger does not occupy the Retiring Room within one hour of actual arrival of train?", ["It may be allotted to another passenger willing to avail", "It may be allotted to another passenger on waiting list", "Person who applied will be fined", "None of the above"], 1],
+["For which period is booking of Retiring Room normally done?", ["For 12 hours", "For 24 hours", "For 12 or 24 hours", "For 6 hours on big & 12 hours on small stations"], 2],
+["Reservation of a retiring room should not exceed ___.", ["12 hours", "24 hours", "36 hours", "48 hours"], 3],
+["What are the check-in & check-out times of a retiring room?", ["12.00 AM and 12.00 Noon", "10.00 hours and 22.00 hours", "08.30 hours and 20.30 hours", "8 AM & 8 PM"], 3],
+["Can Retiring rooms be reserved for Railway officers as Rest House on the letter of Sr.DCM?", ["Yes", "No", "Yes but only in specific cases", "Yes, only on letter of PCCM"], 2],
+["A passenger booking a retiring room must carry ___.", ["Railway Ticket", "Identity Card", "Passport", "None of the above"], 1],
+["What is the discount if payment for a retiring room is done on-line?", ["2%", "3%", "4%", "5%"], 3]
+];
+const TOTAL=DATA.length, SECS=600, L="ABCD";
+let Q,ans,cur,left,tick,done;
+const $=id=>document.getElementById(id);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function start(){
+ Q=DATA.map(([q,o,c])=>{const idx=shuffle([0,1,2,3]);return{q,opts:idx.map(i=>o[i]),correct:idx.indexOf(c)}});
+ ans=Array(TOTAL).fill(-1);cur=0;left=SECS;done=false;
+ $("test").classList.remove("hide");$("result").classList.add("hide");$("review").classList.add("hide");
+ $("timer").textContent=fmt(left);$("timer").classList.remove("low");
+ clearInterval(tick);
+ tick=setInterval(()=>{left--;$("timer").textContent=fmt(left);
+  $("timer").classList.toggle("low",left<=60);
+  if(left<=0)finish(true)},1000);
+ render();window.scrollTo(0,0);
+}
+function render(){
+ const d=Q[cur];
+ $("count").textContent=`Question ${cur+1} of ${TOTAL}`;
+ $("qtext").textContent=d.q;
+ $("prog").style.width=((cur+1)/TOTAL*100)+"%";
+ $("opts").innerHTML="";
+ d.opts.forEach((t,i)=>{
+  const l=document.createElement("label");l.className="opt";
+  const r=document.createElement("input");r.type="radio";r.name="o";r.checked=ans[cur]===i;
+  r.onchange=()=>{ans[cur]=i;pal()};
+  const b=document.createElement("b");b.textContent=L[i]+".";
+  const s=document.createElement("span");s.textContent=t;
+  l.append(r,b,s);$("opts").append(l);
+ });
+ $("prev").disabled=cur===0;$("next").disabled=cur===TOTAL-1;
+ pal();
+}
+function pal(){
+ $("pal").innerHTML="";
+ for(let i=0;i<TOTAL;i++){
+  const b=document.createElement("button");b.textContent=i+1;
+  b.className=(i===cur?"cur ":"")+(ans[i]>=0?"ans":"");
+  b.setAttribute("aria-label","Go to question "+(i+1));
+  b.onclick=()=>{cur=i;render()};$("pal").append(b);
+ }
+}
+$("prev").onclick=()=>{if(cur>0){cur--;render()}};
+$("next").onclick=()=>{if(cur<TOTAL-1){cur++;render()}};
+$("submit").onclick=()=>{
+ const un=ans.filter(a=>a<0).length;
+ if(un&&!confirm(`${un} question(s) unanswered. Submit anyway?`))return;
+ finish(false)};
+
+function finish(auto){
+ if(done)return;done=true;clearInterval(tick);
+ let c=0,w=0,s=0;
+ ans.forEach((a,i)=>{a<0?s++:a===Q[i].correct?c++:w++});
+ $("test").classList.add("hide");$("result").classList.remove("hide");
+ $("msg").textContent=auto?"Time is up. Your test was submitted automatically.":"Test submitted";
+ $("sc").textContent=`${c} / ${TOTAL}`;
+ $("stats").innerHTML=`<span>Correct: <b style="color:var(--ok)">${c}</b></span><span>Incorrect: <b style="color:var(--bad)">${w}</b></span><span>Skipped: <b>${s}</b></span><span>${Math.round(c/TOTAL*100)}%</span>`;
+ $("chips").innerHTML="";
+ const rv=$("review");rv.innerHTML="";
+ Q.forEach((d,i)=>{
+  const st=ans[i]<0?"s":ans[i]===d.correct?"c":"w";
+  const ch=document.createElement("a");ch.className="chip "+st;ch.textContent=i+1;ch.href="#r"+i;
+  ch.onclick=()=>rv.classList.remove("hide");$("chips").append(ch);
+  const card=document.createElement("section");card.className="card rv "+st;card.id="r"+i;
+  const lab={c:"Correct",w:"Incorrect",s:"Not answered"}[st];
+  const p1=document.createElement("p");p1.innerHTML=`<span class="tag ${st}">${lab}</span> · Question ${i+1}`;
+  const p2=document.createElement("p");p2.style.fontWeight="600";p2.textContent=d.q;
+  const p3=document.createElement("p");p3.textContent="Your answer: "+(ans[i]<0?"—":`${L[ans[i]]}. ${d.opts[ans[i]]}`);
+  const p4=document.createElement("p");p4.style.color="var(--ok)";p4.style.fontWeight="600";p4.textContent=`Correct answer: ${L[d.correct]}. ${d.opts[d.correct]}`;
+  card.append(p1,p2,p3,p4);rv.append(card);
+ });
+ window.scrollTo(0,0);
+}
+$("rvBtn").onclick=()=>{const r=$("review");r.classList.toggle("hide");$("rvBtn").textContent=r.classList.contains("hide")?"Review answers":"Hide review";if(!r.classList.contains("hide"))r.scrollIntoView({behavior:"smooth"})};
+$("retake").onclick=()=>{$("rvBtn").textContent="Review answers";start()};
+start();
+</script>
+</body>
+</html>
