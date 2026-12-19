@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Set 02 – Booking of Goods Traffic MCQ Quiz</title>
+<style>
+:root{--primary:#0d9488;--primary-dark:#0f766e;--primary-light:#14b8a6;--bg:#f0fdfa;--card:#fff;--text:#134e4a;--correct:#059669;--wrong:#dc2626;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+.container{max-width:820px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:18px 22px;border-radius:16px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(13,148,136,.3)}
+header h1{font-size:1.35rem}
+.sub{font-size:.95rem;opacity:.95}
+.timer{background:rgba(255,255,255,.2);padding:8px 18px;border-radius:10px;font-size:1.45rem;font-weight:700;min-width:115px;text-align:center;font-variant-numeric:tabular-nums}
+.timerbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--primary-dark);color:#fff;border-radius:12px;padding:8px 16px;margin-bottom:14px;font-weight:600;box-shadow:0 4px 12px rgba(13,148,136,.3)}
+.timer.warning{background:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.timerbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--primary-dark);color:#fff;border-radius:12px;padding:8px 16px;margin-bottom:14px;font-weight:600;box-shadow:0 4px 12px rgba(13,148,136,.3)}
+.timer.warning{animation:none}}
+.card{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:20px;border:1px solid #ccfbf1}
+.qtext{font-size:1.15rem;font-weight:600;margin-bottom:20px;color:var(--primary-dark)}
+.options label{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;background:#f8fafc;white-space:pre-line}
+.options label:hover{border-color:var(--primary-light);background:#f0fdfa}
+.options label.sel{border-color:var(--primary);background:#ccfbf1}
+.options input{margin-top:3px;accent-color:var(--primary);width:18px;height:18px;flex-shrink:0}
+.letter{font-weight:700;color:var(--primary);min-width:24px}
+.nav{display:flex;justify-content:space-between;gap:12px}
+button{border:none;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,label:focus-within{outline:3px solid var(--primary-dark);outline-offset:2px}
+.btn-p{background:var(--primary);color:#fff}.btn-p:hover:not(:disabled){background:var(--primary-dark)}
+.btn-s{background:#e2e8f0;color:var(--text)}.btn-s:hover:not(:disabled){background:#cbd5e1}
+.btn-ok{background:var(--correct);color:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.palette button{padding:0;width:38px;height:38px;font-size:.85rem;background:#fff;border:2px solid var(--line);color:var(--text)}
+.palette button.done{background:#ccfbf1;border-color:var(--primary-light)}
+.palette button.cur{border-color:var(--primary-dark);background:var(--primary);color:#fff}
+.center{text-align:center}
+.score{padding:28px 10px}
+.score .big{font-size:3.6rem;font-weight:800;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.setbtn{background:#fff;border:2px solid #ccfbf1;text-align:left;padding:18px;border-radius:14px;color:var(--text)}
+.setbtn:hover{border-color:var(--primary)}
+.setbtn b{display:block;font-size:1.1rem;color:var(--primary-dark)}
+.setbtn span{display:block;font-size:.9rem;color:var(--muted)}
+.setbtn .best{color:var(--correct);font-weight:600;margin-top:4px}
+.rev{border-left:5px solid #cbd5e1;padding:14px 16px;margin-bottom:14px;border-radius:0 10px 10px 0;background:#f8fafc}
+.rev.ok{border-color:var(--correct);background:#ecfdf5}.rev.bad{border-color:var(--wrong);background:#fef2f2}.rev.na{border-color:#94a3b8}
+.rev h3{font-size:1rem;margin-bottom:8px;white-space:pre-line}
+.rev .ca{color:var(--correct);font-weight:600;margin-top:4px;white-space:pre-line}
+.rev .ya.bad{color:var(--wrong);white-space:pre-line}
+.note{color:var(--muted);font-size:.9rem}
+footer{text-align:center;font-size:.85rem;color:var(--muted);margin:26px 0 20px}
+.hide{display:none}
+@media(max-width:600px){header{flex-direction:column;text-align:center}.qtext{font-size:1.05rem}.options label{padding:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div><h1 id="h-title">Booking of Goods Traffic</h1><div class="sub" id="h-sub">Bahri's MCQs on Railway Commercial Management &amp; Rules</div></div></header>
+
+<section id="home">
+  <div class="card"><p id="intro">Pick a practice set. Each set is timed (about 24 seconds per question) and you can review every answer at the end. Options appear in the same order as in the book.</p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="timerbar"><span>Time left</span><div class="timer" id="timer">10:00</div></div>
+  <div class="card"><div class="qtext" id="qtext"></div><div class="options" id="opts"></div></div>
+  <div class="nav"><button class="btn-s" id="prev">← Previous</button><button class="btn-p" id="next">Next →</button></div>
+  <div class="palette" id="pal" aria-label="Question navigator"></div>
+  <div class="center" style="margin-top:14px"><button class="btn-ok" id="submit">Submit test</button> <button class="btn-s" id="quit">Exit to sets</button></div>
+</section>
+
+<section id="result" class="hide">
+  <div class="card score center"><h2>Test completed</h2><div class="big" id="big"></div><p id="msg" style="margin:10px 0 22px"></p>
+  <button class="btn-p" id="toReview">Review answers</button> <button class="btn-s" id="retake">Retake set</button> <button class="btn-s" id="toHome">All sets</button></div>
+</section>
+
+<section id="review" class="hide">
+  <div class="card"><h2 style="margin-bottom:18px;color:var(--primary-dark)">Answer review</h2><div id="revc"></div>
+  <div class="center" style="margin-top:20px"><button class="btn-p" id="retake2">Retake set</button> <button class="btn-s" id="toHome2">All sets</button></div></div>
+</section>
+
+<footer>Booking of Goods Traffic • Indian Railways Commercial Rules • Practice Set 02 of 11</footer>
+</div>
+
+<script>
+const SETS = [{"id": 2, "from": 26, "to": 50, "qs": [{"n": 26, "q": "In how many copies, is invoice prepared through 'TMS'?", "o": ["Two copies", "Three copies", "Four copies", "Either (a) or (b)"], "a": 2}, {"n": 27, "q": "Since when invoice should be prepared only through 'TMS'?", "o": ["01.01.2011", "01.01.2012", "01.03.2012", "01.03.2011"], "a": 3}, {"n": 28, "q": "What is the percentage of weighment in case of loose goods?", "o": ["72%", "83%", "90%", "100%"], "a": 3}, {"n": 29, "q": "Within which period, should Railway Receipt be issued to consignor?", "o": ["Within 12 hours from loading of consignment", "Within 18 hours from loading of consignment", "The same day of loading of consignment", "Within 24 hours from loading of consignment"], "a": 3}, {"n": 30, "q": "What relaxation may be given by Sr. DCM in the issue of Railway Receipt?", "o": ["Issue of RR may be permitted up to 36 hours from the time of completion of loading", "Issue of RR may be permitted up to 40 hours from the time of completion of loading", "Issue of RR may be permitted up to 48 hours from the time of completion of loading", "None of the above"], "a": 2}, {"n": 31, "q": "What action will be taken if Railway Receipt is not issued within stipulated time due to weighment reason?", "o": ["RR should be prepared on basis of approximate weight", "RR should be prepared on sender's weight", "RR should only be issued after weighment", "None of the above"], "a": 1}, {"n": 32, "q": "What will be the speed of train if weighment is neither done at originating station nor at first Weight Bridge Station?", "o": ["40 KMPH from first Weight Bridge Station to last Weight Bridge Station", "35 KMPH from first to next Weight Bridge Station", "40 KMPH from first Weight Bridge Station to next Weight Bridge Station", "50 KMPH from first to next Weight Bridge Station"], "a": 2}, {"n": 33, "q": "What will be the capacity of new Weight Bridge?", "o": ["80 tonnes capacity", "100 tonnes capacity", "120 tonnes capacity", "150 tonnes capacity"], "a": 2}, {"n": 34, "q": "Who will maintain Weight Bridges?", "o": ["The Weight Bridge supplier firm", "Mechanical Department of Railway", "Civil Engineering Department of Railway", "Engineering department of Railway"], "a": 1}, {"n": 35, "q": "'EIMWB' stands for?", "o": ["Electronic Innovative Motion Weight Bridge", "Electronic In Motion Weight Bridge", "Electronic In Motion Weigs Board", "None of the above"], "a": 1}, {"n": 36, "q": "Who may permit loading if weigh Bridge goes out of order?", "o": ["PCCM may permit loading", "DRM may permit loading", "Sr. DCM may permit", "None of the above"], "a": 1}, {"n": 37, "q": "Who will be informed if weigh bridge remains out of order for continuous period of 3 months?", "o": ["PCCM", "AGM", "General Manager", "None of the above"], "a": 2}, {"n": 38, "q": "For the provision of 'EIMWB', the Railway Track must be level for at least __ on either side of Weigh Bridge", "o": ["30 meters", "45 meters", "50 meters", "60 meters"], "a": 3}, {"n": 39, "q": "Should 'EIMWB' be linked with FOIS?", "o": ["Yes", "No", "Yes, so that RR is issued based on actual weight", "None of the above"], "a": 2}, {"n": 40, "q": "With whose permission 'EIMWB' will be installed in Railway Land in place of Private siding?", "o": ["DRM", "PCCM", "AGM", "General Manager"], "a": 3}, {"n": 41, "q": "With whose permission can Private parties install Weigh Bridge on Railway Land?", "o": ["DRM", "PCCM", "AGM", "DRM"], "a": 3}, {"n": 42, "q": "What will be the punitive charge if overloading is detected in the wagon that had already undergone for load adjustment?", "o": ["Rs. 50,000 per wagon", "Rs. 65,000 per wagon", "Rs. 85,000 per wagon", "Rs. 1 lakh per wagon"], "a": 3}, {"n": 43, "q": "What is the TARE weight of BCN Wagon?", "o": ["25.70 Tonnes", "27.50 Tonnes", "25.20 Tonnes", "27.20 Tonnes"], "a": 3}, {"n": 44, "q": "What is the TARE weight of BCX Wagon?", "o": ["25.70 Tonnes", "27.50 Tonnes", "25.20 Tonnes", "28.50 Tonnes"], "a": 3}, {"n": 45, "q": "What is the TARE weight of BCNA Wagon?", "o": ["25.70 Tonnes", "27.50 Tonnes", "25.20 Tonnes", "24.60 Tonnes"], "a": 3}, {"n": 46, "q": "What is the TARE weight of BOX Wagon?", "o": ["25.70 Tonnes", "27.50 Tonnes", "26.23 Tonnes", "24.60 Tonnes"], "a": 2}, {"n": 47, "q": "What is the train KM rate for charging special train?", "o": ["Rs. 3,720 Per KM", "Rs. 3,120 Per KM", "Rs. 2,750 Per KM", "Rs. 3,750 Per KM"], "a": 0}, {"n": 48, "q": "What is minimum charge at train KM rate?", "o": ["Rs. 3,72,000", "Rs. 3,12,000", "Rs. 2,75,000", "Rs. 3,75,000"], "a": 0}, {"n": 49, "q": "When is consignment treated as special train consignment?", "o": ["If loaded in a BFU Well wagon", "If loaded in a BFU Well wagon of 132 tonnes or above", "If loaded in a BFU Well wagon of 132 tonnes or above or loaded in Wagon which cannot be hauled by ordinary goods train", "None of the above"], "a": 2}, {"n": 50, "q": "What will be the penalty if customer makes payment of freight after the lapse of prescribed time in case of coal traffic?", "o": ["5% extra", "6% extra", "7.5% extra", "10% extra"], "a": 3}]}];
+const SINGLE = SETS.length === 1;
+const $ = id => document.getElementById(id);
+const L = 'abcd';
+const best = {};
+let S = null, cur = 0, ans = [], left = 0, tick = null, done = false;
+const secs = s => Math.round(s.qs.length * 24);
+const pad = n => String(n).padStart(2, '0');
+const scored = s => s.qs.filter(q => q.a !== null).length;
+
+function show(id){ ['home','quiz','result','review'].forEach(x => $(x).classList.toggle('hide', x !== id)); }
+
+function home(){
+  clearInterval(tick);
+  $('h-title').textContent = 'Booking of Goods Traffic';
+  $('h-sub').textContent = "Bahri's MCQs on Railway Commercial Management & Rules";
+  const g = $('grid'); g.innerHTML = '';
+  SETS.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'setbtn';
+    const m = Math.round(secs(s) / 60);
+    b.innerHTML = `<b>Practice Set ${pad(s.id)}</b><span>Questions ${s.from}–${s.to}</span><span>${s.qs.length} questions, ${m} min</span>` + (best[i] !== undefined ? `<span class="best">Best: ${best[i]}/${scored(s)}</span>` : '');
+    b.onclick = () => start(i); g.appendChild(b);
+  });
+  show('home');
+}
+
+function start(i){
+  S = SETS[i]; S.idx = i; cur = 0; done = false;
+  ans = new Array(S.qs.length).fill(null);
+  left = secs(S);
+  $('h-title').textContent = 'Practice Set ' + pad(S.id);
+  $('timer').classList.remove('warning');
+  clearInterval(tick); drawTimer();
+  tick = setInterval(() => { left--; drawTimer(); if (left <= 0) submit(true); }, 1000);
+  show('quiz'); render();
+}
+function drawTimer(){ const t = $('timer'); t.textContent = pad(Math.floor(left/60)) + ':' + pad(left%60); if (left <= 60) t.classList.add('warning'); }
+
+function render(){
+  const q = S.qs[cur];
+  $('h-sub').textContent = `Question ${cur+1} of ${S.qs.length}`;
+  $('qtext').textContent = q.n + '. ' + q.q;
+  const o = $('opts'); o.innerHTML = '';
+  q.o.forEach((t, i) => {
+    const lb = document.createElement('label'); if (ans[cur] === i) lb.className = 'sel';
+    const r = document.createElement('input'); r.type = 'radio'; r.name = 'o'; r.checked = ans[cur] === i;
+    r.onchange = () => { ans[cur] = i; render(); };
+    const l = document.createElement('span'); l.className = 'letter'; l.textContent = '(' + L[i] + ')';
+    const x = document.createElement('span'); x.textContent = t;
+    lb.append(r, l, x); o.appendChild(lb);
+  });
+  $('prev').disabled = cur === 0;
+  $('next').textContent = cur === S.qs.length - 1 ? 'Finish' : 'Next →';
+  const p = $('pal'); p.innerHTML = '';
+  S.qs.forEach((qq, i) => {
+    const b = document.createElement('button'); b.textContent = qq.n;
+    b.className = (i === cur ? 'cur ' : '') + (ans[i] !== null ? 'done' : '');
+    b.setAttribute('aria-label', 'Question ' + qq.n); b.onclick = () => { cur = i; render(); }; p.appendChild(b);
+  });
+}
+
+function submit(auto){
+  if (done) return;
+  if (!auto) { const un = ans.filter((a, i) => a === null && S.qs[i].a !== null).length; if (un && !confirm(un + ' question(s) unanswered. Submit now?')) return; }
+  done = true; clearInterval(tick);
+  let sc = 0; S.qs.forEach((q, i) => { if (q.a !== null && ans[i] === q.a) sc++; });
+  const tot = scored(S);
+  if (best[S.idx] === undefined || sc > best[S.idx]) best[S.idx] = sc;
+  $('big').textContent = sc + '/' + tot;
+  const pct = Math.round(sc / tot * 100);
+  $('msg').textContent = (pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good effort. Keep practising!' : 'Review the answers and try again.') + (auto ? ' (Time up: auto-submitted)' : '') + (tot < S.qs.length ? ' One deleted question is not scored.' : '');
+  show('result');
+}
+
+function review(){
+  const c = $('revc'); c.innerHTML = '';
+  S.qs.forEach((q, i) => {
+    const d = document.createElement('div');
+    const u = ans[i];
+    d.className = 'rev ' + (q.a === null ? 'na' : u === q.a ? 'ok' : 'bad');
+    const h = document.createElement('h3'); h.textContent = 'Q' + q.n + '. ' + q.q; d.appendChild(h);
+    const y = document.createElement('div'); y.append('Your answer: ');
+    const ys = document.createElement('span'); ys.className = 'ya' + (q.a !== null && u !== q.a ? ' bad' : '');
+    ys.textContent = u === null ? 'Not answered' : '(' + L[u] + ') ' + q.o[u]; y.appendChild(ys); d.appendChild(y);
+    const a = document.createElement('div');
+    if (q.a === null) { a.className = 'note'; a.textContent = 'Deleted in the book: no answer given, not scored.'; }
+    else { a.className = 'ca'; a.textContent = 'Correct answer: (' + L[q.a] + ') ' + q.o[q.a]; }
+    d.appendChild(a); c.appendChild(d);
+  });
+  show('review'); window.scrollTo(0, 0);
+}
+
+$('prev').onclick = () => { if (cur > 0) { cur--; render(); } };
+$('next').onclick = () => { if (cur < S.qs.length - 1) { cur++; render(); } else submit(); };
+$('submit').onclick = () => submit();
+$('quit').onclick = () => { if (confirm('Exit this set? Your answers will be lost.')) home(); };
+$('toReview').onclick = review;
+$('retake').onclick = $('retake2').onclick = () => start(S.idx);
+$('toHome').onclick = $('toHome2').onclick = home;
+if (SINGLE) { ['toHome','toHome2','quit'].forEach(id => $(id).classList.add('hide')); start(0); } else home();
+</script>
+</body>
+</html>

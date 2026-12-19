@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Set 11 – Booking of Goods Traffic MCQ Quiz</title>
+<style>
+:root{--primary:#0d9488;--primary-dark:#0f766e;--primary-light:#14b8a6;--bg:#f0fdfa;--card:#fff;--text:#134e4a;--correct:#059669;--wrong:#dc2626;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+.container{max-width:820px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:18px 22px;border-radius:16px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(13,148,136,.3)}
+header h1{font-size:1.35rem}
+.sub{font-size:.95rem;opacity:.95}
+.timer{background:rgba(255,255,255,.2);padding:8px 18px;border-radius:10px;font-size:1.45rem;font-weight:700;min-width:115px;text-align:center;font-variant-numeric:tabular-nums}
+.timerbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--primary-dark);color:#fff;border-radius:12px;padding:8px 16px;margin-bottom:14px;font-weight:600;box-shadow:0 4px 12px rgba(13,148,136,.3)}
+.timer.warning{background:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.timerbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--primary-dark);color:#fff;border-radius:12px;padding:8px 16px;margin-bottom:14px;font-weight:600;box-shadow:0 4px 12px rgba(13,148,136,.3)}
+.timer.warning{animation:none}}
+.card{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:20px;border:1px solid #ccfbf1}
+.qtext{font-size:1.15rem;font-weight:600;margin-bottom:20px;color:var(--primary-dark)}
+.options label{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;background:#f8fafc;white-space:pre-line}
+.options label:hover{border-color:var(--primary-light);background:#f0fdfa}
+.options label.sel{border-color:var(--primary);background:#ccfbf1}
+.options input{margin-top:3px;accent-color:var(--primary);width:18px;height:18px;flex-shrink:0}
+.letter{font-weight:700;color:var(--primary);min-width:24px}
+.nav{display:flex;justify-content:space-between;gap:12px}
+button{border:none;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,label:focus-within{outline:3px solid var(--primary-dark);outline-offset:2px}
+.btn-p{background:var(--primary);color:#fff}.btn-p:hover:not(:disabled){background:var(--primary-dark)}
+.btn-s{background:#e2e8f0;color:var(--text)}.btn-s:hover:not(:disabled){background:#cbd5e1}
+.btn-ok{background:var(--correct);color:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.palette button{padding:0;width:38px;height:38px;font-size:.85rem;background:#fff;border:2px solid var(--line);color:var(--text)}
+.palette button.done{background:#ccfbf1;border-color:var(--primary-light)}
+.palette button.cur{border-color:var(--primary-dark);background:var(--primary);color:#fff}
+.center{text-align:center}
+.score{padding:28px 10px}
+.score .big{font-size:3.6rem;font-weight:800;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.setbtn{background:#fff;border:2px solid #ccfbf1;text-align:left;padding:18px;border-radius:14px;color:var(--text)}
+.setbtn:hover{border-color:var(--primary)}
+.setbtn b{display:block;font-size:1.1rem;color:var(--primary-dark)}
+.setbtn span{display:block;font-size:.9rem;color:var(--muted)}
+.setbtn .best{color:var(--correct);font-weight:600;margin-top:4px}
+.rev{border-left:5px solid #cbd5e1;padding:14px 16px;margin-bottom:14px;border-radius:0 10px 10px 0;background:#f8fafc}
+.rev.ok{border-color:var(--correct);background:#ecfdf5}.rev.bad{border-color:var(--wrong);background:#fef2f2}.rev.na{border-color:#94a3b8}
+.rev h3{font-size:1rem;margin-bottom:8px;white-space:pre-line}
+.rev .ca{color:var(--correct);font-weight:600;margin-top:4px;white-space:pre-line}
+.rev .ya.bad{color:var(--wrong);white-space:pre-line}
+.note{color:var(--muted);font-size:.9rem}
+footer{text-align:center;font-size:.85rem;color:var(--muted);margin:26px 0 20px}
+.hide{display:none}
+@media(max-width:600px){header{flex-direction:column;text-align:center}.qtext{font-size:1.05rem}.options label{padding:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div><h1 id="h-title">Booking of Goods Traffic</h1><div class="sub" id="h-sub">Bahri's MCQs on Railway Commercial Management &amp; Rules</div></div></header>
+
+<section id="home">
+  <div class="card"><p id="intro">Pick a practice set. Each set is timed (about 24 seconds per question) and you can review every answer at the end. Options appear in the same order as in the book.</p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="timerbar"><span>Time left</span><div class="timer" id="timer">10:00</div></div>
+  <div class="card"><div class="qtext" id="qtext"></div><div class="options" id="opts"></div></div>
+  <div class="nav"><button class="btn-s" id="prev">← Previous</button><button class="btn-p" id="next">Next →</button></div>
+  <div class="palette" id="pal" aria-label="Question navigator"></div>
+  <div class="center" style="margin-top:14px"><button class="btn-ok" id="submit">Submit test</button> <button class="btn-s" id="quit">Exit to sets</button></div>
+</section>
+
+<section id="result" class="hide">
+  <div class="card score center"><h2>Test completed</h2><div class="big" id="big"></div><p id="msg" style="margin:10px 0 22px"></p>
+  <button class="btn-p" id="toReview">Review answers</button> <button class="btn-s" id="retake">Retake set</button> <button class="btn-s" id="toHome">All sets</button></div>
+</section>
+
+<section id="review" class="hide">
+  <div class="card"><h2 style="margin-bottom:18px;color:var(--primary-dark)">Answer review</h2><div id="revc"></div>
+  <div class="center" style="margin-top:20px"><button class="btn-p" id="retake2">Retake set</button> <button class="btn-s" id="toHome2">All sets</button></div></div>
+</section>
+
+<footer>Booking of Goods Traffic • Indian Railways Commercial Rules • Practice Set 11 of 11</footer>
+</div>
+
+<script>
+const SETS = [{"id": 11, "from": 251, "to": 279, "qs": [{"n": 251, "q": "Give the names of wagon seals", "o": ["Wax seal and wire lead seal", "Wax seal", "Lead wire seal", "Rubber stamp of fixed"], "a": 0}, {"n": 252, "q": "On which wagons, is wire lead seal used?", "o": ["Wagons loaded with explosives and dangerous goods", "Wagons loaded with explosives and dangerous grain", "Wagons loaded with explosives and dangerous fruits", "Wagons loaded with explosives and dangerous vegetable"], "a": 0}, {"n": 253, "q": "What are types of marking of goods?", "o": ["Private marking and railway marking", "Private marking", "Only railway marking", "None of the above"], "a": 0}, {"n": 254, "q": "Private marking is done by .....................", "o": ["Party (Marking by owner)", "Agent", "Railway", "None of the above"], "a": 0}, {"n": 255, "q": "What is the percentage of private marking when goods have been loaded in a wagon not requiring transhipment enroute?", "o": ["Only 10%", "Only 12%", "Only 14%", "Only 8%"], "a": 0}, {"n": 256, "q": "If 10% marking has been done, marked packages should be kept near .......................?", "o": ["Wagon doors", "Wagon window", "Wagon corner", "None of the above"], "a": 0}, {"n": 257, "q": "What is the percentage of private marking if there is transhipment enroute?", "o": ["100%", "98%", "95%", "90%"], "a": 0}, {"n": 258, "q": "Marking done by Railway is known as .............", "o": ["Railway Marking", "Private Marking", "Agent Marking", "None of the above"], "a": 0}, {"n": 259, "q": "What is the percentage of Railway Marking?", "o": ["The same as that of private marking", "The same as that of agent marking", "The same as that of party marking", "None of the above"], "a": 0}, {"n": 260, "q": "What is the use of wagon registration fee?", "o": ["To stop bogus registration", "To stop new registration", "To stop agent registration", "None of the above"], "a": 0}, {"n": 261, "q": "What is the minimum distance for crane haulage charge?", "o": ["100 kms from one side", "90 kms from one side", "95 kms from one side", "96 kms from one side"], "a": 0}, {"n": 262, "q": "ODC is of ..................................... types", "o": ["Three", "Two", "Four", "Only one"], "a": 0}, {"n": 263, "q": "Rate of 'A' class ODC is ..................", "o": ["Rs. 625 for all distance per wagon", "Rs. 680 per km per wagon", "Rs. 620 per km per wagon", "Rs. 600 per km per wagon"], "a": 0}, {"n": 264, "q": "What is ODC charge for 'B' class ODC?", "o": ["Rs. 135 per wagon per km", "Rs. 125 per wagon per km", "Rs. 115 per wagon per km", "Rs. 100 per wagon per km"], "a": 0}, {"n": 265, "q": "What is the rate of 'C' class ODC?", "o": ["Rs. 610 per wagon per km", "Rs. 565 per wagon per km", "Rs. 800 per wagon per km", "Rs. 710 per wagon per km"], "a": 0}, {"n": 266, "q": "What is minimum ODC charge for 'B' class ODC?", "o": ["Rs. 13,500", "Rs. 12,500", "Rs. 10,500", "Rs. 10,800"], "a": 0}, {"n": 267, "q": "What is minimum ODC charge for 'C' class OCD?", "o": ["Rs. 61,000", "Rs. 47,000", "Rs. 46,800", "Rs. 56,500"], "a": 0}, {"n": 268, "q": "When was Freight Forwarder scheme introduced?", "o": ["1968", "1969", "1966", "1970"], "a": 0}, {"n": 269, "q": "When was railway budget separated from general budget?", "o": ["In 1924", "In 1857", "In 1921", "In 1947"], "a": 0}, {"n": 270, "q": "What is goods traffic?", "o": ["Traffic entrusted to railway administration for carriage by goods train", "Goods carried by mail/express train", "Goods carried by superfast train", "None of the above"], "a": 0}, {"n": 271, "q": "What is Risk Value of a Camel?", "o": ["Rs. 400/-", "Rs. 800/-", "Rs. 600/-", "Rs. 750/-"], "a": 1}, {"n": 272, "q": "What is Risk Value of a Cow?", "o": ["Rs. 400/-", "Rs. 450/-", "Rs. 600/-", "Rs. 800/-"], "a": 3}, {"n": 273, "q": "What is the rate of Percentage Charge for animals?", "o": ["Re 1 per excess value unit per distance unit", "50% of actual fare charged", "75% of acutal fare charged", "90% of actual fare charged"], "a": 0}, {"n": 274, "q": "What is the rate of Percentage Charge for Gold?", "o": ["0.13 paise per EVU per DU", "0.20 paise per EVU per DU", "0.21 paise per EVU per DU", "0.25 paise per EVU per DU"], "a": 0}, {"n": 275, "q": "What is minimum Percentage Charge", "o": ["Rs. 1/-", "Rs. 2/-", "Rs. 5/-", "Rs. 8/-"], "a": 1}, {"n": 276, "q": "What is maximum Percentage Charge?", "o": ["0.5% of excess value", "1 % of excess value", "1.5% of excess value", "2% of excess value"], "a": 1}, {"n": 277, "q": "What is minimum Percentage Charge for animals?", "o": ["Re. 1/-", "Rs. 2/-", "Rs. 5/-", "Rs. 6/-"], "a": 1}, {"n": 278, "q": "What is maximum Percentage Charge for animals?", "o": ["No limit", "Rs. 20/-", "Rs. 100/-", "Rs. 200/-"], "a": 0}, {"n": 279, "q": "How many types of wagon seals are there?", "o": ["Two types", "Wax seal type", "Wire lead type", "Two types (Wax seal & Wire lead type)"], "a": 3}]}];
+const SINGLE = SETS.length === 1;
+const $ = id => document.getElementById(id);
+const L = 'abcd';
+const best = {};
+let S = null, cur = 0, ans = [], left = 0, tick = null, done = false;
+const secs = s => Math.round(s.qs.length * 24);
+const pad = n => String(n).padStart(2, '0');
+const scored = s => s.qs.filter(q => q.a !== null).length;
+
+function show(id){ ['home','quiz','result','review'].forEach(x => $(x).classList.toggle('hide', x !== id)); }
+
+function home(){
+  clearInterval(tick);
+  $('h-title').textContent = 'Booking of Goods Traffic';
+  $('h-sub').textContent = "Bahri's MCQs on Railway Commercial Management & Rules";
+  const g = $('grid'); g.innerHTML = '';
+  SETS.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'setbtn';
+    const m = Math.round(secs(s) / 60);
+    b.innerHTML = `<b>Practice Set ${pad(s.id)}</b><span>Questions ${s.from}–${s.to}</span><span>${s.qs.length} questions, ${m} min</span>` + (best[i] !== undefined ? `<span class="best">Best: ${best[i]}/${scored(s)}</span>` : '');
+    b.onclick = () => start(i); g.appendChild(b);
+  });
+  show('home');
+}
+
+function start(i){
+  S = SETS[i]; S.idx = i; cur = 0; done = false;
+  ans = new Array(S.qs.length).fill(null);
+  left = secs(S);
+  $('h-title').textContent = 'Practice Set ' + pad(S.id);
+  $('timer').classList.remove('warning');
+  clearInterval(tick); drawTimer();
+  tick = setInterval(() => { left--; drawTimer(); if (left <= 0) submit(true); }, 1000);
+  show('quiz'); render();
+}
+function drawTimer(){ const t = $('timer'); t.textContent = pad(Math.floor(left/60)) + ':' + pad(left%60); if (left <= 60) t.classList.add('warning'); }
+
+function render(){
+  const q = S.qs[cur];
+  $('h-sub').textContent = `Question ${cur+1} of ${S.qs.length}`;
+  $('qtext').textContent = q.n + '. ' + q.q;
+  const o = $('opts'); o.innerHTML = '';
+  q.o.forEach((t, i) => {
+    const lb = document.createElement('label'); if (ans[cur] === i) lb.className = 'sel';
+    const r = document.createElement('input'); r.type = 'radio'; r.name = 'o'; r.checked = ans[cur] === i;
+    r.onchange = () => { ans[cur] = i; render(); };
+    const l = document.createElement('span'); l.className = 'letter'; l.textContent = '(' + L[i] + ')';
+    const x = document.createElement('span'); x.textContent = t;
+    lb.append(r, l, x); o.appendChild(lb);
+  });
+  $('prev').disabled = cur === 0;
+  $('next').textContent = cur === S.qs.length - 1 ? 'Finish' : 'Next →';
+  const p = $('pal'); p.innerHTML = '';
+  S.qs.forEach((qq, i) => {
+    const b = document.createElement('button'); b.textContent = qq.n;
+    b.className = (i === cur ? 'cur ' : '') + (ans[i] !== null ? 'done' : '');
+    b.setAttribute('aria-label', 'Question ' + qq.n); b.onclick = () => { cur = i; render(); }; p.appendChild(b);
+  });
+}
+
+function submit(auto){
+  if (done) return;
+  if (!auto) { const un = ans.filter((a, i) => a === null && S.qs[i].a !== null).length; if (un && !confirm(un + ' question(s) unanswered. Submit now?')) return; }
+  done = true; clearInterval(tick);
+  let sc = 0; S.qs.forEach((q, i) => { if (q.a !== null && ans[i] === q.a) sc++; });
+  const tot = scored(S);
+  if (best[S.idx] === undefined || sc > best[S.idx]) best[S.idx] = sc;
+  $('big').textContent = sc + '/' + tot;
+  const pct = Math.round(sc / tot * 100);
+  $('msg').textContent = (pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good effort. Keep practising!' : 'Review the answers and try again.') + (auto ? ' (Time up: auto-submitted)' : '') + (tot < S.qs.length ? ' One deleted question is not scored.' : '');
+  show('result');
+}
+
+function review(){
+  const c = $('revc'); c.innerHTML = '';
+  S.qs.forEach((q, i) => {
+    const d = document.createElement('div');
+    const u = ans[i];
+    d.className = 'rev ' + (q.a === null ? 'na' : u === q.a ? 'ok' : 'bad');
+    const h = document.createElement('h3'); h.textContent = 'Q' + q.n + '. ' + q.q; d.appendChild(h);
+    const y = document.createElement('div'); y.append('Your answer: ');
+    const ys = document.createElement('span'); ys.className = 'ya' + (q.a !== null && u !== q.a ? ' bad' : '');
+    ys.textContent = u === null ? 'Not answered' : '(' + L[u] + ') ' + q.o[u]; y.appendChild(ys); d.appendChild(y);
+    const a = document.createElement('div');
+    if (q.a === null) { a.className = 'note'; a.textContent = 'Deleted in the book: no answer given, not scored.'; }
+    else { a.className = 'ca'; a.textContent = 'Correct answer: (' + L[q.a] + ') ' + q.o[q.a]; }
+    d.appendChild(a); c.appendChild(d);
+  });
+  show('review'); window.scrollTo(0, 0);
+}
+
+$('prev').onclick = () => { if (cur > 0) { cur--; render(); } };
+$('next').onclick = () => { if (cur < S.qs.length - 1) { cur++; render(); } else submit(); };
+$('submit').onclick = () => submit();
+$('quit').onclick = () => { if (confirm('Exit this set? Your answers will be lost.')) home(); };
+$('toReview').onclick = review;
+$('retake').onclick = $('retake2').onclick = () => start(S.idx);
+$('toHome').onclick = $('toHome2').onclick = home;
+if (SINGLE) { ['toHome','toHome2','quit'].forEach(id => $(id).classList.add('hide')); start(0); } else home();
+</script>
+</body>
+</html>
