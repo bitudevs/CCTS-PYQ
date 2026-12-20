@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set 26 · Q626–650 · Passengers and Passenger Tickets</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f0fdfa;color:#134e4a;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:12px}
+header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;opacity:.9;font-size:.9rem}
+#timer{position:sticky;top:0;z-index:10;background:#0f766e;color:#fff;border-radius:12px;padding:10px 16px;margin-bottom:12px;display:flex;justify-content:space-between;font-weight:600}
+#timer.warn{background:#dc2626}
+.card{background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:20px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,118,110,.08)}
+.card.unscored{border-color:#94a3b8}
+.qn{color:#64748b;font-size:.85rem;margin-bottom:6px}
+.q{font-size:1.1rem;font-weight:600;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:#14b8a6}
+.opt.sel{background:#ccfbf1;border-color:#0d9488}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.b{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:#e2e8f0;color:#134e4a}
+button.b.p{background:#0d9488;color:#fff}button.b.p:hover{background:#0f766e}
+button.b.s{background:#059669;color:#fff;margin-left:auto}
+button.b:disabled{opacity:.5;cursor:default}
+#pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+#pal button{font:inherit;border:2px solid #e2e8f0;background:#f8fafc;color:#134e4a;border-radius:10px;padding:6px 0;cursor:pointer}
+#pal button.ans{background:#ccfbf1;border-color:#0d9488}
+#pal button.cur{outline:2px solid #0f766e}
+.muted{color:#64748b;font-size:.9rem}
+.score{text-align:center}.score .big{font-size:2.6rem;font-weight:800;color:#0f766e}
+.r.ok{background:#ecfdf5;border-left:4px solid #059669}.r.no{background:#fef2f2;border-left:4px solid #dc2626}.r.un{border-left:4px solid #94a3b8}
+.ro{padding:6px 10px;border-radius:8px;margin:4px 0;border:1px solid transparent}
+.ro.c{color:#059669;font-weight:700;border-color:#059669}.ro.w{color:#dc2626;font-weight:700;border-color:#dc2626}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<header><h1>Passengers and Passenger Tickets</h1><p>Set 26 · Q626–650</p></header>
+<div id="timer"><span>Time left</span><span id="tv">--:--</span></div>
+<div id="quiz"><div class="card" id="qc"></div>
+<div class="nav"><button class="b" id="prev">Previous</button><button class="b p" id="next">Next</button><button class="b s" id="submit">Submit</button></div>
+<div class="card" style="margin-top:12px"><div class="muted" style="margin-bottom:8px">Question palette</div><div id="pal"></div></div></div>
+<div id="result" class="hide"></div>
+</div>
+<script>
+const Q=[{"n": 626, "q": "How many set of passes are issued to a Child Student in a year?", "o": ["Six sets", "Four Single journey sets", "Six single journey sets", "Three sets"], "a": 2}, {"n": 627, "q": "Who will decide the validity of School Pass?", "o": ["Issuing authority in view of distance", "Issuing authority in view of holidays", "Issuing authority keeping in view of distance & holidays", "DRM"], "a": 2}, {"n": 628, "q": "When can ‘Companion’ be allowed on Privilege Pass?", "o": ["If age of employee exceeded 60 years", "If age of employee exceeded 62 years", "If age of employee above 65 years", "None of the above"], "a": 2}, {"n": 629, "q": "‘CCPA’ stands for", "o": ["Central Consumer Protection Administration", "Central Consumer Protection Authority", "Chief Consumer Protection Authority", "None of the above"], "a": 1}, {"n": 630, "q": "How many type of PCT Indents are there?", "o": ["Two", "Three", "Four", "None of the above"], "a": 2}, {"n": 631, "q": "For which Station, Indent for PCT must be sent", "o": ["If monthly sale is 30 tickets or more", "If quarterly sale is 90 tickets or more", "If annual sale is 100 tickets or more", "If annual sale is 200 tickets or more"], "a": 2}, {"n": 632, "q": "When will Indent for PCT be prepared for tickets sold at Halt Station?", "o": ["If monthly sale is 10 tickets or more", "If quarterly sale is 10 tickets or more", "If annual sale is 10 tickets or more", "None of the above"], "a": 2}, {"n": 633, "q": "When should Indent for Printed MST be prepared?", "o": ["If the monthly sale of any Station is 100 or more", "If the quarterly sale of any Station is 100 or more", "If the annual sale of any Station is 100 or more", "If the annual sale of any Station is 200 or more"], "a": 2}, {"n": 634, "q": "When should yearly Indent for PCT be prepared?", "o": ["If annual sale for that Station between 100 to 200 tickets", "If annual sale for that Station is between 100 to 400 tickets", "If annual sale for that Station is 100 to 500 tickets", "If annual sale for that Station is more than 500 tickets"], "a": 2}, {"n": 635, "q": "When should Half-yearly Indent for PCT be prepared?", "o": ["If annual sale for that Station is above 200 tickets", "If annual sale for that Station is above 400 tickets", "If annual sale for that Station is above 500 tickets", "If annual sale for that Station is above 800 tickets"], "a": 2}, {"n": 636, "q": "When should emergent Indent be prepared?", "o": ["If stock goes below the consumption of one month", "If stock goes below the consumption of one & half months", "If stock goes below the consumption of two months", "If stock goes below the consumption of 30 days"], "a": 2}, {"n": 637, "q": "When is ‘MELA’ Indent be prepared", "o": ["For big Mela (s) such as ‘Kumbh’ etc.", "Any MELA likely to be commenced within coming 3 months", "Any Trade Fair or like-wise event being held", "None of the above"], "a": 0}, {"n": 638, "q": "In which ink, word ‘EMERGENT’ is written on emergent Indent?", "o": ["Golden", "Red ink", "Pink", "Green"], "a": 1}, {"n": 639, "q": "Is it necessary that Emergent Indent be county, signed by Gazetted Officer?", "o": ["No", "Yes", "Not in all cases", "Yes in certain case"], "a": 1}, {"n": 640, "q": "Is Emergent Indent sent through Sr. DCM?", "o": ["No", "Yes", "Yes, in all cases", "Yes in certain case"], "a": 0}, {"n": 641, "q": "How is Emergent Indent sent?", "o": ["Through e-mail", "Through SMS", "Through Speed Post", "Through Registered Post"], "a": 3}, {"n": 642, "q": "Within which period Emergent Indent must be checked by accounts Section of Press?", "o": ["1 day", "2 days", "3 days", "7 days"], "a": 2}, {"n": 643, "q": "On which Form, is indent of PCT prepared?", "o": ["SN-1", "PC-1", "SN-2", "PC-2"], "a": 0}, {"n": 644, "q": "In how many copies is Indent for PCT prepared?", "o": ["Two", "Three", "Four", "Five"], "a": 1}, {"n": 645, "q": "What are three copies of Indent of PCT?", "o": ["2 copies original & 1 order’ foil", "Record, Original, Order foils", "1 copy original & 2 order foils", "2 copies original & 1 Record"], "a": 1}, {"n": 646, "q": "Which copies of Indent of PCT are sent to St DCM?", "o": ["Original", "Original & Order", "2 copies original", "None of the abov'"], "a": 1}, {"n": 647, "q": "Within which period Indent must be checked Accounts Branch of Press?", "o": ["10 day", "5 days", "3 days", "4 days Sl pas"], "a": 0}, {"n": 648, "q": "Within which period ‘Original’ copy of Indent must come back to Station?", "o": ["Within three days", "Up to 7 days", "Up to 15 days", "Up to 30 days"], "a": 3}, {"n": 649, "q": "What action will be taken if ‘original’ copy of Indent does not come back within 30 days?", "o": ["Reminder be sent immediately", "Delta Message or Phone Call be made", "Report be sent to Sr. DCM", "Report be sent to Sr. DCM & Press"], "a": 3}, {"n": 650, "q": "Within which period, Press must supply tickets on Emergent Indent?", "o": ["15 days", "20 days", "1 month", "25 days"], "a": 2}],TOTAL=600;
+let i=0,ans={},left=TOTAL,tm,done=false;
+const $=id=>document.getElementById(id);
+const L="abcd";
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function tick(){left--;if(left<=0){left=0;paint();submit();return}paint()}
+function paint(){$("tv").textContent=fmt(left);$("timer").classList.toggle("warn",left<=60)}
+function render(){
+ const q=Q[i],c=$("qc");c.className="card"+(q.a<0?" unscored":"");c.innerHTML="";
+ const n=document.createElement("div");n.className="qn";n.textContent="Question "+q.n+" ("+(i+1)+" of "+Q.length+")"+(q.a<0?" · unscored":"");
+ const t=document.createElement("div");t.className="q";t.textContent=q.q;c.append(n,t);
+ q.o.forEach((o,k)=>{const b=document.createElement("button");b.className="opt"+(ans[i]===k?" sel":"");b.textContent="("+L[k]+") "+o;b.onclick=()=>{ans[i]=k;render()};c.append(b)});
+ $("prev").disabled=i==0;$("next").disabled=i==Q.length-1;
+ const p=$("pal");p.innerHTML="";Q.forEach((x,k)=>{const b=document.createElement("button");b.textContent=x.n;if(ans[k]!==undefined)b.className="ans";if(k==i)b.classList.add("cur");b.onclick=()=>{i=k;render()};p.append(b)});
+}
+function submit(){
+ if(done)return;done=true;clearInterval(tm);
+ let sc=0,tot=0;Q.forEach((q,k)=>{if(q.a>=0){tot++;if(ans[k]===q.a)sc++}});
+ $("quiz").classList.add("hide");$("timer").classList.add("hide");
+ const r=$("result");r.classList.remove("hide");r.innerHTML="";
+ const s=document.createElement("div");s.className="card score";
+ s.innerHTML='<div class="muted">Your score</div><div class="big">'+sc+' / '+tot+'</div><div class="muted">'+(tot?Math.round(sc*100/tot):0)+'%'+(tot<Q.length?' · '+(Q.length-tot)+' unscored':'')+'</div>';
+ const rb=document.createElement("button");rb.className="b p";rb.textContent="Retake set";rb.style.marginTop="14px";rb.onclick=()=>location.reload();
+ const ix=document.createElement("a");ix.href="index.html";ix.textContent="All sets";ix.style.cssText="margin-left:14px;color:#0f766e;font-weight:600";
+ s.append(rb,ix);r.append(s);
+ const h=document.createElement("h2");h.textContent="Answer review";h.style.color="#0f766e";r.append(h);
+ Q.forEach((q,k)=>{
+  const st=q.a<0?"un":(ans[k]===q.a?"ok":"no");
+  const c=document.createElement("div");c.className="card r "+st;
+  const t=document.createElement("div");t.className="q";t.textContent=q.n+". "+q.q;c.append(t);
+  q.o.forEach((o,j)=>{const d=document.createElement("div");d.className="ro"+(j===q.a?" c":(j===ans[k]?" w":""));d.textContent="("+L[j]+") "+o+(j===q.a?"  ✓ correct":"")+(j===ans[k]&&j!==q.a?"  ✗ your answer":"")+(j===ans[k]&&j===q.a?"  (your answer)":"");c.append(d)});
+  const m=document.createElement("div");m.className="muted";m.textContent=q.a<0?"No answer in the book's key – unscored.":(ans[k]===undefined?"Not answered.":"");if(m.textContent)c.append(m);
+  r.append(c)});
+ window.scrollTo(0,0);
+}
+$("prev").onclick=()=>{i--;render()};$("next").onclick=()=>{i++;render()};$("submit").onclick=()=>{if(confirm("Submit this set now?"))submit()};
+paint();render();tm=setInterval(tick,1000);
+</script></body></html>
